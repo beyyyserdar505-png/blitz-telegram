@@ -1,6 +1,8 @@
-name: Blitz kanal posti (qo'lda zaxira)
-# Asosiy jadval Vercel Cron'da. Bu yerda faqat qo'lda ishga tushirish (Vercel ishlamay qolsa).
+name: Blitz kanal posti (har kuni ~08:47 Toshkent)
+# Asosiy jadval shu yerda (GitHub Actions). Vercel ixtiyoriy, kerak emas.
 on:
+  schedule:
+    - cron: "47 3 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -9,6 +11,7 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: python api/blitz-post.py ${{ inputs.date }}
