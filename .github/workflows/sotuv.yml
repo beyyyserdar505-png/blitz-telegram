@@ -1,0 +1,19 @@
+name: Kunlik Sotuv1 hisoboti (12:00 Toshkent)
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils
+      - run: pip install requests pypdf google-auth
+      - run: python scripts/sheet_report.py sotuv
+        env:
+          REPORT_BOT_TOKEN: ${{ secrets.REPORT_BOT_TOKEN }}
+          REPORT_CHAT_ID: ${{ secrets.REPORT_CHAT_ID }}
+          SOTUV_SHEET_ID: ${{ secrets.SOTUV_SHEET_ID }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

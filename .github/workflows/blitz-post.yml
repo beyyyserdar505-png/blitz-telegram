@@ -1,0 +1,17 @@
+name: Blitz kanal posti (qo'lda zaxira)
+# Asosiy jadval Vercel Cron'da. Bu yerda faqat qo'lda ishga tushirish (Vercel ishlamay qolsa).
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Sana YYYY-MM-DD (bo'sh = bugun)"
+        required: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python api/blitz-post.py ${{ inputs.date }}
+        env:
+          BLITZ_BOT_TOKEN: ${{ secrets.BLITZ_BOT_TOKEN }}
+          BLITZ_CHAT_ID: ${{ secrets.BLITZ_CHAT_ID }}

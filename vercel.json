@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/blitz-post.py": { "includeFiles": "bank/**", "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/blitz-post", "schedule": "47 3 * * *" }
+  ]
+}

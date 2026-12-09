@@ -1,0 +1,842 @@
+[
+ {
+  "topic": "Qo'ng'iroq bosqichlari",
+  "voice": "Salom, jamoa! Arxiv talabaga qo'ng'iroq qanday tuziladi? Ko'pchilik raqamni teradi-yu, nima deyishni o'shanda o'ylaydi... Bu xato. Nima qilamiz? Suhbatni bosqichlarga bo'lamiz. Birinchi: salomlashamiz, o'zimizni va Blitz markazini tanishtiramiz. Ikkinchi: talaba nega to'xtaganini so'raymiz va diqqat bilan tinglaymiz. Uchinchi: unga mos guruh va vaqtni taklif qilamiz. Oxirida esa aniq kelishuv qilamiz: qaysi kun, qaysi guruh. Har bir bosqichning bitta maqsadi bor... Birortasini ham o'tkazib yubormang. Shunda suhbat tartibli bo'ladi, talaba ham sizga ishonadi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "QO'NG'IROQ BOSQICHLARI"
+   ],
+   [
+    "1-QADAM",
+    "SALOM VA TANISHTIRUV"
+   ],
+   [
+    "2-QADAM",
+    "SABABNI SO'RANG"
+   ],
+   [
+    "3-QADAM",
+    "GURUH VA VAQT TAKLIFI"
+   ],
+   [
+    "OXIRIDA",
+    "ANIQ KELISHUV"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qo'ng'iroq bosqichlari\n\n1⃣ Salomlashing, o'zingizni va Blitz markazini tanishtiring\n2⃣ To'xtash sababini so'rang va oxirigacha tinglang\n3⃣ Mos guruh va vaqtni taklif qiling\n4⃣ Aniq kun va guruh bo'yicha kelishib oling\n\n💡 Xulosa: Har bosqichning o'z maqsadi bor, birini ham tashlab ketmang.",
+  "duration": 40
+ },
+ {
+  "topic": "Guruh va vaqt tanlab berish",
+  "voice": "Salom, jamoa! Talaba qaytishga rozi bo'ldi... Endi nima? Ko'pchilik shu yerda yo'qotadi: jadvalni to'liq o'qib beradi, talaba esa adashib qoladi. Nima qilamiz? Tanlovni o'zimiz osonlashtiramiz. Birinchi: talabaning bo'sh vaqtini so'raymiz. Ertalabmi, tushdanmi, kechqurunmi? Ikkinchi: uning darajasini CRM'dan tekshiramiz, qaysi bosqichda to'xtaganini bilamiz. Uchinchi: faqat mos keladigan bitta yoki ikkita guruhni aytamiz. Esda tuting: sinov darsi yo'q, talaba to'g'ridan-to'g'ri guruhga yoziladi. Shuning uchun guruh aniq bo'lishi kerak. Kam variant, tez qaror. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "GURUH VA VAQT TANLASH"
+   ],
+   [
+    "1-QADAM",
+    "BO'SH VAQTNI SO'RANG"
+   ],
+   [
+    "2-QADAM",
+    "DARAJANI TEKSHIRING"
+   ],
+   [
+    "3-QADAM",
+    "1-2 GURUH AYTING"
+   ],
+   [
+    "OXIRIDA",
+    "KAM VARIANT, TEZ QAROR"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Guruh va vaqt tanlab berish\n\n1⃣ Talabaning bo'sh vaqtini so'rang: ertalab, kunduzi yoki kechqurun\n2⃣ CRM'dan darajasini va qayerda to'xtaganini tekshiring\n3⃣ Faqat mos keladigan 1-2 guruhni taklif qiling\n4⃣ Sinov darsi yo'q: talaba to'g'ridan-to'g'ri guruhga yoziladi\n\n💡 Xulosa: Butun jadvalni o'qimang, tayyor yechim bering.",
+  "duration": 41
+ },
+ {
+  "topic": "Keyinroq degan talabani aniq sanaga bog'lash",
+  "voice": "Salom, jamoa! Talaba aytadi: keyinroq boshlayman... Tanish gapmi? Keyinroq degani ko'pincha hech qachon degani. Nima qilamiz? Uni aniq sanaga bog'laymiz. Birinchi: yumshoq so'raymiz, keyinroq deganda taxminan qachonni nazarda tutyapsiz? Ikkinchi: talaba aytgan vaqtga mos guruhni topamiz va boshlanish kunini aytamiz. Uchinchi: shu sanadan oldin qo'ng'iroq qilishga ruxsat so'raymiz va CRM'da qayta aloqa sanasini qo'yamiz. Talaba o'zi sana aytsa, unga o'zi amal qiladi. Noaniq va'da emas, aniq kun kerak. Shunda lid yo'qolmaydi, siz ham kimga qachon qo'ng'iroq qilishni aniq bilasiz. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "KEYINROQ = ANIQ SANA"
+   ],
+   [
+    "1-QADAM",
+    "QACHON? DEB SO'RANG"
+   ],
+   [
+    "2-QADAM",
+    "MOS GURUHNI AYTING"
+   ],
+   [
+    "3-QADAM",
+    "SANANI CRM'GA YOZING"
+   ],
+   [
+    "OXIRIDA",
+    "NOANIQ VA'DA EMAS"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Keyinroq degan talabani aniq sanaga bog'lash\n\n1⃣ Keyinroq deganda qachonni nazarda tutayotganini so'rang\n2⃣ Shu vaqtga mos guruh va boshlanish kunini ayting\n3⃣ Oldindan qo'ng'iroq qilishga ruxsat oling\n4⃣ CRM'da qayta aloqa sanasini qo'ying\n\n💡 Xulosa: Talaba o'zi aytgan sanaga o'zi amal qiladi.",
+  "duration": 41
+ },
+ {
+  "topic": "Ko'tarmagan talabaga Telegram yoki SMS yozish",
+  "voice": "Salom, jamoa! Qo'ng'iroq qildingiz, talaba ko'tarmadi... Endi nima? Kutib o'tirmaymiz. Nima qilamiz? Qisqa xabar yozamiz. Birinchi: o'zimizni tanishtiramiz, Blitz markazidan ekanimizni aytamiz. Ikkinchi: nega bog'lanayotganimizni bir gapda yozamiz, masalan, guruhga qaytish imkoniyati haqida. Uchinchi: oson savol bilan tugatamiz, sizga qachon qo'ng'iroq qilsam qulay? Uzun matn yozmang, hech kim o'qimaydi. Xabarni yuborgach, CRM'ga izoh qoldiring va qayta aloqa sanasini qo'ying. Qisqa, xushmuomala va aniq. Javob kelsa, darhol qo'ng'iroq qiling, chunki talaba hozir aloqada. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "KO'TARMADI? YOZING!"
+   ],
+   [
+    "1-QADAM",
+    "O'ZINGIZNI TANITING"
+   ],
+   [
+    "2-QADAM",
+    "SABABNI BIR GAPDA"
+   ],
+   [
+    "3-QADAM",
+    "OSON SAVOL BERING"
+   ],
+   [
+    "OXIRIDA",
+    "CRM'GA IZOH QOLDIRING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Ko'tarmagan talabaga Telegram yoki SMS yozish\n\n1⃣ O'zingizni va Blitz markazini tanishtiring\n2⃣ Nega yozayotganingizni bir gapda tushuntiring\n3⃣ Qachon qo'ng'iroq qilish qulayligini so'rang\n4⃣ Xabardan keyin CRM'ga izoh va qayta aloqa sanasini qo'ying\n\n💡 Xulosa: Qisqa xabar uzun matndan ko'ra ko'proq javob oladi.",
+  "duration": 42
+ },
+ {
+  "topic": "CRM'da lidni to'g'ri bosqichga o'tkazish",
+  "voice": "Salom, jamoa! Qo'ng'iroq tugadi... Lid hali ham eski bosqichda turibdimi? Unda hisobot ham, ish ham chalkashadi. Nima qilamiz? Har suhbatdan keyin bosqichni darhol yangilaymiz. Birinchi: AmoCRM'da Audit bo'lim voronkasini ochamiz va lidni topamiz. Ikkinchi: suhbat natijasiga qarab uni to'g'ri bosqichga o'tkazamiz. Uchinchi: talaba guruhga qaytgan bo'lsa, faqat shunda uspeshniy bosqichiga o'tkazamiz, chunki bu sotuv hisoblanadi. Va'da hali sotuv emas! Keyinga qoldirmang, xotira aldaydi. Toza voronka, aniq natija. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "LID BOSQICHI"
+   ],
+   [
+    "1-QADAM",
+    "AUDIT BO'LIM VORONKASI"
+   ],
+   [
+    "2-QADAM",
+    "NATIJAGA QARAB"
+   ],
+   [
+    "3-QADAM",
+    "QAYTDI = USPESHNIY"
+   ],
+   [
+    "OXIRIDA",
+    "DARHOL YANGILANG"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: CRM'da lidni to'g'ri bosqichga o'tkazish\n\n1⃣ AmoCRM'da \"Audit: bo'lim\" voronkasidan lidni toping\n2⃣ Suhbat natijasiga qarab to'g'ri bosqichga o'tkazing\n3⃣ \"Uspeshniy\" faqat talaba guruhga qaytganda qo'yiladi\n4⃣ Bosqichni qo'ng'iroqdan keyin darhol yangilang\n\n💡 Xulosa: Va'da hali sotuv emas, sotuv bu guruhga qaytish.",
+  "duration": 38
+ },
+ {
+  "topic": "AmoCRM'da foydali izoh yozish",
+  "voice": "Salom, jamoa! Izohingizni ertaga hamkasbingiz o'qisa, tushunadimi? Izoh bor... ishladim degan bir so'z. Bunday izoh hech narsa bermaydi. Nima qilamiz? Izohni uchta savolga javob qilib yozamiz. Birinchi: nima bo'ldi? Ko'tardimi, ko'tarmadimi, kim gaplashdi. Ikkinchi: talaba nima dedi? Sababi, e'tirozi, qaysi vaqt unga qulay. Uchinchi: keyingi qadam nima? Qachon qo'ng'iroq qilamiz yoki qaysi guruhga yozamiz. Qisqa, lekin to'liq. Yaxshi izoh keyingi qo'ng'iroqni ikki baravar osonlashtiradi. Talaba ham bir xil savolni qayta-qayta eshitmaydi, bu esa ishonch beradi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "FOYDALI IZOH"
+   ],
+   [
+    "1-QADAM",
+    "NIMA BO'LDI?"
+   ],
+   [
+    "2-QADAM",
+    "TALABA NIMA DEDI?"
+   ],
+   [
+    "3-QADAM",
+    "KEYINGI QADAM"
+   ],
+   [
+    "OXIRIDA",
+    "QISQA, LEKIN TO'LIQ"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: AmoCRM'da foydali izoh yozish\n\n1⃣ Nima bo'lganini yozing: ko'tardimi, kim gaplashdi\n2⃣ Talabaning sababi, e'tirozi va qulay vaqtini yozing\n3⃣ Keyingi qadamni aniq belgilang\n4⃣ Izoh hamkasb o'qisa ham tushunarli bo'lsin\n\n💡 Xulosa: Yaxshi izoh keyingi qo'ng'iroqni osonlashtiradi.",
+  "duration": 42
+ },
+ {
+  "topic": "Qayta aloqa sanasini qo'yish",
+  "voice": "Salom, jamoa! Talaba bilan gaplashdingiz, keyin qo'ng'iroq qilaman dedingiz... Lekin qachon? Sana qo'yilmasa, lid unutiladi. Nima qilamiz? Har bir ochiq lidga qayta aloqa sanasini qo'yamiz. Birinchi: sanani talaba bilan kelishamiz, o'zimizcha taxmin qilmaymiz. Ikkinchi: AmoCRM'da vazifa yaratamiz, kun va soatini aniq ko'rsatamiz. Uchinchi: vazifaga qisqa izoh yozamiz, nima haqida gaplashamiz. Va eng muhimi... belgilangan vaqtda albatta qo'ng'iroq qilamiz. Vaqtida qo'ng'iroq bu ishonch. Kechiksangiz, talaba sizni jiddiy qabul qilmaydi, va lid sovib qoladi. Har kuni ertalab vazifalaringizni tekshiring. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "QAYTA ALOQA SANASI"
+   ],
+   [
+    "1-QADAM",
+    "TALABA BILAN KELISHING"
+   ],
+   [
+    "2-QADAM",
+    "CRM'DA VAZIFA"
+   ],
+   [
+    "3-QADAM",
+    "VAZIFAGA IZOH"
+   ],
+   [
+    "OXIRIDA",
+    "VAQTIDA QO'NG'IROQ"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qayta aloqa sanasini qo'yish\n\n1⃣ Sanani talaba bilan birga kelishing\n2⃣ AmoCRM'da kun va soati bilan vazifa yarating\n3⃣ Vazifaga suhbat mavzusini qisqa yozing\n4⃣ Belgilangan vaqtda albatta qo'ng'iroq qiling\n\n💡 Xulosa: Sanasiz lid bu unutilgan lid.",
+  "duration": 43
+ },
+ {
+  "topic": "Markazga kelishini tasdiqlash",
+  "voice": "Salom, jamoa! Talaba kelaman dedi... Zo'r! Lekin keladimi? Va'da va haqiqiy kelish orasida katta farq bor. Nima qilamiz? Kelishini tasdiqlaymiz. Birinchi: suhbat oxirida kun, soat va guruhni yana bir bor takrorlaymiz. Ikkinchi: shu ma'lumotni Telegram yoki SMS orqali yozib yuboramiz, talabada eslatma qolsin. Uchinchi: dars kuni oldidan qisqa qo'ng'iroq qilamiz yoki xabar yozamiz, rejangiz o'zgarmadimi? Bu bosim emas, bu g'amxo'rlik. Rejasi o'zgargan bo'lsa, darhol boshqa qulay guruhni taklif qilamiz va CRM'ga yozamiz. Tasdiqlangan kelish, haqiqiy natija. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "KELISHINI TASDIQLASH"
+   ],
+   [
+    "1-QADAM",
+    "KUN VA SOATNI TAKRORLANG"
+   ],
+   [
+    "2-QADAM",
+    "YOZMA ESLATMA"
+   ],
+   [
+    "3-QADAM",
+    "DARS OLDIDAN SO'RANG"
+   ],
+   [
+    "OXIRIDA",
+    "BU G'AMXO'RLIK"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Markazga kelishini tasdiqlash\n\n1⃣ Suhbat oxirida kun, soat va guruhni takrorlang\n2⃣ Shu ma'lumotni Telegram yoki SMS'da yuboring\n3⃣ Dars kunidan oldin rejasi o'zgarmaganini so'rang\n4⃣ Natijani CRM'ga yozing\n\n💡 Xulosa: Va'da bilan kelish orasidagi bo'shliqni tasdiqlash yopadi.",
+  "duration": 42
+ },
+ {
+  "topic": "Qaytgan talabani birinchi haftada ushlab qolish",
+  "voice": "Salom, jamoa! Talaba guruhga qaytdi... Ish tugadimi? Yo'q! Birinchi hafta eng xavfli payt. Nima qilamiz? Talabani qo'llab-quvvatlaymiz. Birinchi: birinchi darsdan keyin qisqa qo'ng'iroq qilamiz, qanday o'tdi deb so'raymiz. Ikkinchi: qiyinchilik bo'lsa, masalan, guruh tezroq ketayotgan bo'lsa, buni o'qituvchi yoki mas'ul xodimga yetkazamiz. Uchinchi: hafta oxirida yana bir bor holatini so'raymiz va CRM'ga izoh yozamiz. Talaba o'zini e'tiborda his qilsa, yana to'xtab qolmaydi. Qaytarish yarim ish, ushlab qolish to'liq ish. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "BIRINCHI HAFTA"
+   ],
+   [
+    "1-QADAM",
+    "1-DARSDAN KEYIN"
+   ],
+   [
+    "2-QADAM",
+    "MUAMMONI YETKAZING"
+   ],
+   [
+    "3-QADAM",
+    "HAFTA OXIRI NAZORAT"
+   ],
+   [
+    "OXIRIDA",
+    "USHLAB QOLISH"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qaytgan talabani birinchi haftada ushlab qolish\n\n1⃣ Birinchi darsdan keyin qanday o'tganini so'rang\n2⃣ Qiyinchilik bo'lsa, o'qituvchi yoki mas'ulga yetkazing\n3⃣ Hafta oxirida yana holatini so'rang\n4⃣ Har bir suhbatni CRM'ga yozing\n\n💡 Xulosa: Qaytarish yarim ish, ushlab qolish to'liq ish.",
+  "duration": 38
+ },
+ {
+  "topic": "Qo'ng'iroqning birinchi o'n soniyasi",
+  "voice": "Salom, jamoa! Bilasizmi, talaba suhbatni davom ettiradimi yo'qmi, birinchi o'n soniyada hal bo'ladi. Shunday ekan... Nima qilamiz? Bu soniyalarni tayyorlab qo'yamiz. Birinchi: ismimizni va Blitz nemis tili markazidan ekanimizni aniq aytamiz. Ikkinchi: qo'ng'iroq sababini bir gapda aytamiz, guruhga qaytish imkoniyati haqida. Uchinchi: ruxsat so'raymiz, ikki daqiqa gaplasha olamizmi? Uzoq kirish, ming'irlash, sotuvchi ohangi bo'lmasin. Tabassum bilan gapiring, u ovozda eshitiladi. Kuchli boshlanish, yarim g'alaba. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "BIRINCHI 10 SONIYA"
+   ],
+   [
+    "1-QADAM",
+    "ISM VA MARKAZ"
+   ],
+   [
+    "2-QADAM",
+    "SABAB BIR GAPDA"
+   ],
+   [
+    "3-QADAM",
+    "RUXSAT SO'RANG"
+   ],
+   [
+    "OXIRIDA",
+    "KUCHLI BOSHLANISH"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qo'ng'iroqning birinchi o'n soniyasi\n\n1⃣ Ismingiz va Blitz markazini aniq ayting\n2⃣ Qo'ng'iroq sababini bir gapda tushuntiring\n3⃣ Gaplashishga ruxsat so'rang\n4⃣ Tabassum bilan gapiring, u ovozda eshitiladi\n\n💡 Xulosa: Birinchi o'n soniya butun suhbatning ohangini belgilaydi.",
+  "duration": 37
+ },
+ {
+  "topic": "Ovoz ohangi",
+  "voice": "Salom, jamoa! Telefonda talaba sizni ko'rmaydi... Faqat ovozingizni eshitadi. Demak, ohang hamma narsani hal qiladi. Nima qilamiz? Ovozni boshqaramiz. Birinchi: sekinroq gapiramiz. Tez gapirish asabiylikdek eshitiladi. Ikkinchi: iliq va do'stona ohang. Biz majburlamaymiz, biz yordam taklif qilamiz. Uchinchi: talabaning ohangiga moslashamiz. U xotirjam bo'lsa, biz ham xotirjam, u shoshayotgan bo'lsa, qisqaroq gapiramiz. Bir maslahat... qo'ng'iroq paytida tik turib, tabassum bilan gapiring. Ovoz darhol jonlanadi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "OVOZ OHANGI"
+   ],
+   [
+    "1-QADAM",
+    "SEKINROQ GAPIRING"
+   ],
+   [
+    "2-QADAM",
+    "ILIQ VA DO'STONA"
+   ],
+   [
+    "3-QADAM",
+    "TALABAGA MOSLASHING"
+   ],
+   [
+    "OXIRIDA",
+    "TABASSUM BILAN"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Ovoz ohangi\n\n1⃣ Sekinroq gapiring, shoshilish asabiylikdek eshitiladi\n2⃣ Iliq ohang: majburlamang, yordam taklif qiling\n3⃣ Talabaning ohangi va tezligiga moslashing\n4⃣ Tik turib, tabassum bilan gapiring\n\n💡 Xulosa: Telefonda sizni faqat ovozingiz taqdim etadi.",
+  "duration": 40
+ },
+ {
+  "topic": "Savol berish texnikasi",
+  "voice": "Salom, jamoa! Qo'ng'iroqda kim ko'proq gapiradi? Agar siz bo'lsangiz... bu xato. Talabani savollar orqali gapirtiramiz. Nima qilamiz? To'g'ri savol beramiz. Birinchi: ochiq savollar bilan boshlaymiz. Nega, qanday, nima, degan savollar. Masalan, o'qishni to'xtatishga nima sabab bo'ldi? Ikkinchi: aniqlashtiruvchi savollar beramiz. Qaysi kunlar sizga qulay? Uchinchi: oxirida yopiq savol bilan qarorga olib kelamiz. Dushanbadan boshlaymizmi? Bir vaqtda bitta savol bering va javobni kuting. Savol bergan suhbatni boshqaradi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "SAVOL BERISH"
+   ],
+   [
+    "1-QADAM",
+    "OCHIQ SAVOLLAR"
+   ],
+   [
+    "2-QADAM",
+    "ANIQLASHTIRING"
+   ],
+   [
+    "3-QADAM",
+    "YOPIQ SAVOL BILAN"
+   ],
+   [
+    "OXIRIDA",
+    "BITTADAN SO'RANG"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Savol berish texnikasi\n\n1⃣ Ochiq savollar bilan boshlang: nega, qanday, nima\n2⃣ Aniqlashtiruvchi savollar bilan tafsilotni biling\n3⃣ Yopiq savol bilan qarorga olib keling\n4⃣ Bir vaqtda bitta savol bering va javobni kuting\n\n💡 Xulosa: Savol bergan suhbatni boshqaradi.",
+  "duration": 40
+ },
+ {
+  "topic": "Faol tinglash",
+  "voice": "Salom, jamoa! Talaba gapiryapti, siz esa keyingi gapingizni o'ylayapsizmi? Unda siz tinglamayapsiz. Nima qilamiz? Faol tinglaymiz. Birinchi: gapini bo'lmaymiz. Talaba fikrini oxirigacha aytsin. Ikkinchi: qisqa tasdiq beramiz. Ha, tushunaman, to'g'ri... Shunda u eshitilayotganini his qiladi. Uchinchi: eshitganimizni o'z so'zimiz bilan qaytaramiz. Demak, ish vaqtingiz o'zgargani uchun to'xtagansiz, to'g'rimi? Bu talabaga hurmat va xatoni oldini oladi. Muhim tafsilotlarni esa darhol CRM'ga yozib boramiz. Yaxshi tinglovchi yaxshi yechim topadi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "FAOL TINGLASH"
+   ],
+   [
+    "1-QADAM",
+    "GAPNI BO'LMANG"
+   ],
+   [
+    "2-QADAM",
+    "QISQA TASDIQ"
+   ],
+   [
+    "3-QADAM",
+    "O'Z SO'ZINGIZ BILAN"
+   ],
+   [
+    "OXIRIDA",
+    "TINGLANG VA YECHING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Faol tinglash\n\n1⃣ Talabaning gapini bo'lmang\n2⃣ Qisqa tasdiq bering: ha, tushunaman\n3⃣ Eshitganingizni o'z so'zingiz bilan qaytaring\n4⃣ Muhim tafsilotlarni CRM'ga yozib boring\n\n💡 Xulosa: Yaxshi tinglovchi yaxshi yechim topadi.",
+  "duration": 42
+ },
+ {
+  "topic": "E'tirozni qayta so'rash",
+  "voice": "Salom, jamoa! Talaba e'tiroz bildirdi... vaqtim yo'q, dedi. Darhol javob berishga shoshilamizmi? Yo'q. Nima qilamiz? Avval e'tirozni qayta so'raymiz. Birinchi: e'tirozni takrorlaymiz. Vaqt masalasi qiyin bo'lyapti, shundaymi? Ikkinchi: aniqlashtiramiz. Vaqt umuman yo'qmi yoki hozirgi guruh vaqti to'g'ri kelmayaptimi? Ko'pincha haqiqiy sabab shu yerda chiqadi. Uchinchi: faqat shundan keyin yechim taklif qilamiz, masalan, boshqa vaqtdagi guruh. Taxmin qilmang, so'rang. E'tirozni va javobni CRM'ga ham yozib qo'ying. To'g'ri savol yarim javob. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "E'TIROZNI QAYTA SO'RASH"
+   ],
+   [
+    "1-QADAM",
+    "TAKRORLANG"
+   ],
+   [
+    "2-QADAM",
+    "ANIQLASHTIRING"
+   ],
+   [
+    "3-QADAM",
+    "KEYIN YECHIM"
+   ],
+   [
+    "OXIRIDA",
+    "TAXMIN EMAS, SAVOL"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: E'tirozni qayta so'rash\n\n1⃣ E'tirozni o'z so'zingiz bilan takrorlang\n2⃣ Haqiqiy sababni aniqlashtiruvchi savol bering\n3⃣ Faqat shundan keyin yechim taklif qiling\n4⃣ E'tirozni va javobni CRM'ga yozing\n\n💡 Xulosa: Javob berishga shoshilmang, avval e'tirozni tushuning.",
+  "duration": 41
+ },
+ {
+  "topic": "Ota-ona telefon ko'targanda",
+  "voice": "Salom, jamoa! Qo'ng'iroq qildingiz... telefonni talaba emas, onasi yoki otasi ko'tardi. Nima qilamiz? Hurmat bilan va aniq gapiramiz. Birinchi: o'zimizni tanishtiramiz va Blitz nemis tili markazidan ekanimizni aytamiz. Ikkinchi: ota-onaga ham tushunarli qilib maqsadni aytamiz, farzandingizning nemis tili o'qishini davom ettirish haqida. Uchinchi: talabaning o'zi bilan qachon gaplashish mumkinligini so'raymiz. Ota-ona bilan bahslashmang, bosim qilmang. Ular ittifoqchingiz bo'lishi mumkin. Natijani CRM'ga yozib qo'ying. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "OTA-ONA KO'TARSA"
+   ],
+   [
+    "1-QADAM",
+    "HURMAT BILAN TANITING"
+   ],
+   [
+    "2-QADAM",
+    "MAQSADNI AYTING"
+   ],
+   [
+    "3-QADAM",
+    "QACHON GAPLASHAMIZ?"
+   ],
+   [
+    "OXIRIDA",
+    "OTA-ONA ITTIFOQCHI"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Ota-ona telefon ko'targanda\n\n1⃣ Hurmat bilan o'zingizni va markazni tanishtiring\n2⃣ Maqsadni tushunarli tilda ayting: o'qishni davom ettirish\n3⃣ Talabaning o'zi bilan qachon gaplashish mumkinligini so'rang\n4⃣ Bahslashmang va natijani CRM'ga yozing\n\n💡 Xulosa: Ota-ona to'siq emas, ittifoqchi bo'lishi mumkin.",
+  "duration": 36
+ },
+ {
+  "topic": "Talaba boshqa markazga ketgan bo'lsa",
+  "voice": "Salom, jamoa! Talaba aytadi: men boshqa markazda o'qiyapman... Suhbat tugadimi? Shart emas. Nima qilamiz? Xotirjam va hurmat bilan davom etamiz. Birinchi: tanlovini hurmat qilamiz, boshqa markazni yomonlamaymiz. Ikkinchi: qiziqish bilan so'raymiz, u yerda sizga nima yoqyapti? Bizda nima yetishmagan edi? Bu biz uchun ham muhim ma'lumot. Uchinchi: eshikni ochiq qoldiramiz. Agar fikringiz o'zgarsa, sizni guruhda kutamiz, deymiz. Sababni CRM'ga yozamiz va kerak bo'lsa keyinroq qayta aloqa sanasini qo'yamiz. Hurmat, eshikni ochiq qoldiradi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "BOSHQA MARKAZDA"
+   ],
+   [
+    "1-QADAM",
+    "TANLOVNI HURMAT QILING"
+   ],
+   [
+    "2-QADAM",
+    "NIMA YOQYAPTI?"
+   ],
+   [
+    "3-QADAM",
+    "ESHIKNI OCHIQ QOLDIRING"
+   ],
+   [
+    "OXIRIDA",
+    "SABABNI CRM'GA YOZING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Talaba boshqa markazga ketgan bo'lsa\n\n1⃣ Talabaning tanlovini hurmat qiling, raqobatchini yomonlamang\n2⃣ U yerda nima yoqayotganini qiziqish bilan so'rang\n3⃣ Fikri o'zgarsa, guruhda kutishingizni ayting\n4⃣ Sababni CRM'ga yozing, kerak bo'lsa qayta aloqa sanasini qo'ying\n\n💡 Xulosa: Hurmat bilan tugagan suhbat keyingi suhbatga yo'l ochadi.",
+  "duration": 41
+ },
+ {
+  "topic": "Ish yoki o'qish jadvali tufayli to'xtagan talaba",
+  "voice": "Salom, jamoa! Ko'p talabalar to'xtashining sababi oddiy... ish yoki o'qish vaqti o'zgargan. Nima qilamiz? Sababni emas, jadvalni yechamiz. Birinchi: hozirgi jadvalini batafsil so'raymiz. Qaysi kunlar band, qaysi soatlar bo'sh? Ikkinchi: shu bo'sh vaqtga mos guruhlarni tekshiramiz. Ertalabki yoki kechki guruh bo'lishi mumkin. Uchinchi: mos variantni aniq aytamiz va boshlash kunini kelishamiz. Agar hozir mos guruh bo'lmasa, CRM'ga talabaning qulay vaqtini yozib, qayta aloqa sanasini qo'yamiz. Vaqt muammosi, yechimi bor muammo. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "JADVAL TUFAYLI TO'XTAGAN"
+   ],
+   [
+    "1-QADAM",
+    "JADVALNI SO'RANG"
+   ],
+   [
+    "2-QADAM",
+    "MOS GURUH TOPING"
+   ],
+   [
+    "3-QADAM",
+    "BOSHLASH KUNI"
+   ],
+   [
+    "OXIRIDA",
+    "QULAY VAQTNI YOZING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Ish yoki o'qish jadvali tufayli to'xtagan talaba\n\n1⃣ Hozirgi ish yoki o'qish jadvalini batafsil so'rang\n2⃣ Bo'sh vaqtiga mos guruhlarni tekshiring\n3⃣ Mos variantni ayting va boshlash kunini kelishing\n4⃣ Mos guruh bo'lmasa, qulay vaqtini CRM'ga yozing\n\n💡 Xulosa: Vaqt muammosi yechimi bor muammo.",
+  "duration": 38
+ },
+ {
+  "topic": "O'qituvchidan norozi bo'lgan talaba",
+  "voice": "Salom, jamoa! Talaba aytadi: o'qituvchi menga yoqmadi... Bu nozik vaziyat. Nima qilamiz? Himoyaga o'tmaymiz, tinglaymiz. Birinchi: talabaga gapirish imkonini beramiz. Aynan nima yoqmadi? Tushuntirish uslubimi, tezlikmi, munosabatmi? Ikkinchi: fikri uchun minnatdorchilik bildiramiz va bu ma'lumotni mas'ul xodimga yetkazishimizni aytamiz. O'qituvchini yomonlamaymiz, lekin bahslashmaymiz ham. Uchinchi: boshqa o'qituvchi bilan mos guruh bo'lsa, shuni taklif qilamiz. Hammasini CRM'ga aniq yozamiz. Shikoyat bu ishonch belgisi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "O'QITUVCHIDAN NOROZI"
+   ],
+   [
+    "1-QADAM",
+    "NIMA YOQMADI?"
+   ],
+   [
+    "2-QADAM",
+    "RAHMAT AYTING"
+   ],
+   [
+    "3-QADAM",
+    "BOSHQA GURUH TAKLIFI"
+   ],
+   [
+    "OXIRIDA",
+    "CRM'GA ANIQ YOZING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: O'qituvchidan norozi bo'lgan talaba\n\n1⃣ Aynan nima yoqmaganini batafsil so'rang\n2⃣ Fikri uchun rahmat ayting va mas'ulga yetkazing\n3⃣ Bahslashmang va o'qituvchini yomonlamang\n4⃣ Imkon bo'lsa, boshqa o'qituvchi guruhini taklif qiling\n\n💡 Xulosa: Shikoyat aytgan talaba hali ham bizga ishonadi.",
+  "duration": 39
+ },
+ {
+  "topic": "Ikki variant taklif qilish",
+  "voice": "Salom, jamoa! Talabadan so'raysiz: qaytasizmi? U o'ylab ko'raman deydi... Tanishmi? Ha yoki yo'q savoli ko'pincha yo'q bilan tugaydi. Nima qilamiz? Ikki variant beramiz. Birinchi: talabaning vaqtiga mos ikkita guruhni tanlaymiz. Ikkinchi: savolni shunday beramiz: sizga dushanba-chorshanba kechqurun qulaymi yoki seshanba-payshanba ertalab? Uchinchi: talaba tanlagach, darhol kun va guruhni tasdiqlaymiz. Uchta yoki undan ko'p variant bermang, odam adashadi. Esda tuting, sinov darsi yo'q, talaba to'g'ridan-to'g'ri guruhga yoziladi. Ikkita aniq variant, bitta tez qaror. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "IKKI VARIANT"
+   ],
+   [
+    "1-QADAM",
+    "IKKI GURUH TANLANG"
+   ],
+   [
+    "2-QADAM",
+    "QAYSI BIRI QULAY?"
+   ],
+   [
+    "3-QADAM",
+    "DARHOL TASDIQLANG"
+   ],
+   [
+    "OXIRIDA",
+    "2 VARIANT = 1 QAROR"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Ikki variant taklif qilish\n\n1⃣ Talabaning vaqtiga mos ikkita guruhni tanlang\n2⃣ Ha yoki yo'q o'rniga qaysi biri qulayligini so'rang\n3⃣ Talaba tanlagach, kun va guruhni darhol tasdiqlang\n4⃣ Ikkitadan ortiq variant bermang\n\n💡 Xulosa: Tanlov savoli rad javobi ehtimolini kamaytiradi.",
+  "duration": 41
+ },
+ {
+  "topic": "Qo'ng'iroqni yakunlash va xulosa",
+  "voice": "Salom, jamoa! Suhbat yaxshi o'tdi, xayrlashdingiz... Talaba nimaga kelishganingizni eslaydimi? Ishonchingiz komilmi? Nima qilamiz? Qo'ng'iroqni xulosa bilan yopamiz. Birinchi: kelishuvni qisqa takrorlaymiz. Demak, seshanba kuni kechki guruhga kelasiz. Ikkinchi: keyingi qadamni aytamiz. Men sizga hozir guruh ma'lumotini yozib yuboraman. Uchinchi: savoli bor-yo'qligini so'raymiz va iliq xayrlashamiz. Go'shakni qo'ygach, darhol CRM'da bosqich va izohni yangilaymiz. Talaba guruhga qaytgan bo'lsa, lid uspeshniy bosqichiga o'tadi. Aniq yakun, aniq natija. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "QO'NG'IROQ YAKUNI"
+   ],
+   [
+    "1-QADAM",
+    "KELISHUVNI TAKRORLANG"
+   ],
+   [
+    "2-QADAM",
+    "KEYINGI QADAM"
+   ],
+   [
+    "3-QADAM",
+    "SAVOL VA XAYRLASHUV"
+   ],
+   [
+    "OXIRIDA",
+    "CRM'NI YANGILANG"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qo'ng'iroqni yakunlash va xulosa\n\n1⃣ Kelishuvni qisqa takrorlang\n2⃣ Keyingi qadamni aniq ayting\n3⃣ Savoli bor-yo'qligini so'rang va iliq xayrlashing\n4⃣ Go'shakni qo'ygach, CRM'da bosqich va izohni yangilang\n\n💡 Xulosa: Xulosasiz suhbat tez unutiladi.",
+  "duration": 41
+ },
+ {
+  "topic": "Kunlik qo'ng'iroq rejasi",
+  "voice": "Salom, jamoa! Kun boshlandi... Qayerdan boshlaysiz? Agar rejasiz bo'lsa, kun tasodifiy qo'ng'iroqlar bilan o'tib ketadi. Nima qilamiz? Kunni rejalashtiramiz. Birinchi: ertalab AmoCRM'da bugungi vazifalarni ko'ramiz. Qayta aloqa sanasi bugun bo'lganlar birinchi navbatda. Ikkinchi: qolgan arxiv lidlarini ro'yxatga olamiz va qo'ng'iroq bloklariga bo'lamiz. Uchinchi: kun oxirida natijani tekshiramiz, kim qaytdi, kim keyinga qoldi, hamma lidga keyingi qadam qo'yilganmi? Reja bilan ishlagan, ko'proq natija oladi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "KUNLIK REJA"
+   ],
+   [
+    "1-QADAM",
+    "BUGUNGI VAZIFALAR"
+   ],
+   [
+    "2-QADAM",
+    "QO'NG'IROQ BLOKLARI"
+   ],
+   [
+    "3-QADAM",
+    "KUN OXIRI TEKSHIRUV"
+   ],
+   [
+    "OXIRIDA",
+    "REJA = NATIJA"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Kunlik qo'ng'iroq rejasi\n\n1⃣ Ertalab CRM'da bugungi vazifalarni ko'ring\n2⃣ Bugun qayta aloqa sanasi bo'lganlardan boshlang\n3⃣ Qolgan lidlarni qo'ng'iroq bloklariga bo'ling\n4⃣ Kun oxirida har bir lidda keyingi qadam borligini tekshiring\n\n💡 Xulosa: Rejali kun tasodifiy kundan ko'proq natija beradi.",
+  "duration": 37
+ },
+ {
+  "topic": "Lidlarni ustuvorlik bo'yicha saralash",
+  "voice": "Salom, jamoa! Ro'yxatda lid ko'p, vaqt esa cheklangan... Hammasiga birdaniga qo'ng'iroq qilib bo'lmaydi. Nima qilamiz? Saralaymiz. Birinchi: arxivga tushganiga o'ttiz kun to'lmagan va hisobida puli bor talabalar. Ular uchun vaqt muhim, shuning uchun ular birinchi. Ikkinchi: oldingi suhbatda qaytishga qiziqish bildirgan talabalar. Ular iliq lidlar. Uchinchi: hali bog'lanilmagan yangi arxiv talabalar. Eski va ko'p marta rad etganlar oxirida. Har kuni ertalab shu tartibni tekshiring. To'g'ri tartib, kuchni to'g'ri joyga sarflashdir. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "USTUVORLIK"
+   ],
+   [
+    "1-QADAM",
+    "30 KUN TO'LMAGANLAR"
+   ],
+   [
+    "2-QADAM",
+    "QIZIQISH BILDIRGANLAR"
+   ],
+   [
+    "3-QADAM",
+    "YANGI ARXIVLAR"
+   ],
+   [
+    "OXIRIDA",
+    "RAD ETGANLAR OXIRIDA"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Lidlarni ustuvorlik bo'yicha saralash\n\n1⃣ Birinchi: 30 kun to'lmagan va hisobida puli borlar\n2⃣ Ikkinchi: oldin qiziqish bildirgan iliq lidlar\n3⃣ Uchinchi: hali bog'lanilmagan yangi arxiv talabalar\n4⃣ Ko'p marta rad etganlar ro'yxat oxirida\n\n💡 Xulosa: Kuchni natija beradigan joyga sarflang.",
+  "duration": 39
+ },
+ {
+  "topic": "O'ttiz kun muddati yaqinlashgan talabalar",
+  "voice": "Salom, jamoa! Eslaysizmi? Talaba arxivga tushganidan keyin o'ttiz kun ichida qaytsa, hisobidagi pul kuymaydi va akkaunt balansi bilan tiklanadi. Demak, bu talabalarga vaqt muhim. Nima qilamiz? Birinchi: CRM'da arxivga tushgan sanani tekshiramiz va muddati yaqinlashganlarni ajratamiz. Ikkinchi: ularga birinchi navbatda qo'ng'iroq qilamiz va muddatni xotirjam tushuntiramiz, qo'rqitmasdan. Uchinchi: muddat ichida mos guruhni tanlab, aniq boshlash kunini kelishamiz. Vaqtida qo'ng'iroq, talabaning pulini saqlaydi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "30 KUN MUDDATI"
+   ],
+   [
+    "1-QADAM",
+    "SANANI TEKSHIRING"
+   ],
+   [
+    "2-QADAM",
+    "BIRINCHI NAVBATDA"
+   ],
+   [
+    "3-QADAM",
+    "MUDDAT ICHIDA KELISHING"
+   ],
+   [
+    "OXIRIDA",
+    "PULNI SAQLAYMIZ"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: O'ttiz kun muddati yaqinlashgan talabalar\n\n1⃣ CRM'da arxivga tushgan sanani tekshiring\n2⃣ Muddati yaqinlashganlarga birinchi qo'ng'iroq qiling\n3⃣ 30 kun ichida qaytsa, pul kuymasligini xotirjam tushuntiring\n4⃣ Muddat ichida aniq guruh va boshlash kunini kelishing\n\n💡 Xulosa: 30 kun ichida qaytgan talabaning akkaunti balansi bilan tiklanadi.",
+  "duration": 35
+ },
+ {
+  "topic": "Qaytgandan keyin birinchi dars kuni qo'ng'iroq",
+  "voice": "Salom, jamoa! Talaba bugun guruhga qaytdi... Birinchi darsdan keyin unga qo'ng'iroq qilasizmi? Albatta! Nima qilamiz? Qisqa va iliq qo'ng'iroq. Birinchi: darsdan keyin qo'ng'iroq qilamiz va qaytgani bilan tabriklaymiz. Ikkinchi: so'raymiz, dars qanday o'tdi, guruh yoqdimi, hamma narsa tushunarli bo'ldimi? Uchinchi: savol yoki muammo bo'lsa, unga qanday yordam berishimizni aytamiz va yechimni kuzatamiz. Javobni CRM'ga izoh qilib yozamiz. Bu qo'ng'iroq talabaga qaytgani to'g'ri qaror ekanini his qildiradi. Kichik e'tibor, katta natija. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "1-DARS KUNI QO'NG'IROQ"
+   ],
+   [
+    "1-QADAM",
+    "TABRIKLANG"
+   ],
+   [
+    "2-QADAM",
+    "DARS QANDAY O'TDI?"
+   ],
+   [
+    "3-QADAM",
+    "YORDAM TAKLIF QILING"
+   ],
+   [
+    "OXIRIDA",
+    "IZOH YOZING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qaytgandan keyin birinchi dars kuni qo'ng'iroq\n\n1⃣ Birinchi darsdan keyin qo'ng'iroq qilib tabriklang\n2⃣ Dars va guruh haqida taassurotini so'rang\n3⃣ Muammo bo'lsa, yordam bering va yechimni kuzating\n4⃣ Javobni CRM'ga izoh qilib yozing\n\n💡 Xulosa: Birinchi kungi e'tibor talabani qaroriga ishontiradi.",
+  "duration": 39
+ },
+ {
+  "topic": "Telefon raqam noto'g'ri bo'lsa",
+  "voice": "Salom, jamoa! Qo'ng'iroq qildingiz... va boshqa odam ko'tardi. Yoki raqam ishlamayapti. Lidni tashlab ketamizmi? Yo'q! Nima qilamiz? Boshqa yo'l qidiramiz. Birinchi: CRM'da talabaning boshqa raqami bor-yo'qligini tekshiramiz, masalan, ota-onasining raqami. Ikkinchi: Telegram orqali bog'lanishga harakat qilamiz, agar akkaunti ma'lum bo'lsa. Uchinchi: hech narsa chiqmasa, CRM'ga raqam noto'g'ri deb aniq izoh yozamiz va mas'ul xodimga xabar beramiz. Begona odam ko'tarsa, xushmuomala uzr so'raymiz. Har bir lid bir imkoniyat. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "NOTO'G'RI RAQAM"
+   ],
+   [
+    "1-QADAM",
+    "BOSHQA RAQAM BORMI?"
+   ],
+   [
+    "2-QADAM",
+    "TELEGRAM ORQALI"
+   ],
+   [
+    "3-QADAM",
+    "IZOH VA XABAR"
+   ],
+   [
+    "OXIRIDA",
+    "LIDNI TASHLAMANG"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Telefon raqam noto'g'ri bo'lsa\n\n1⃣ CRM'da boshqa raqam bor-yo'qligini tekshiring\n2⃣ Imkon bo'lsa, Telegram orqali bog'laning\n3⃣ Begona odam ko'tarsa, xushmuomala uzr so'rang\n4⃣ Natija bo'lmasa, CRM'ga izoh yozing va mas'ulga xabar bering\n\n💡 Xulosa: Noto'g'ri raqam lidni yopish uchun sabab emas.",
+  "duration": 38
+ },
+ {
+  "topic": "Qayta qo'ng'iroq qilish vaqti",
+  "voice": "Salom, jamoa! Talaba ko'tarmadi... Qachon yana qo'ng'iroq qilasiz? Besh daqiqadan keyinmi, ertagami? Nima qilamiz? Vaqtni o'ylab tanlaymiz. Birinchi: birinchi urinishdan keyin bir necha soat kutamiz, ketma-ket qo'ng'iroq bilan bezovta qilmaymiz. Ikkinchi: boshqa vaqtda urinamiz. Ertalab ko'tarmagan bo'lsa, kechqurun qo'ng'iroq qilamiz. Uchinchi: talaba o'zi qulay vaqtni aytgan bo'lsa, aynan o'sha vaqtda qo'ng'iroq qilamiz. Har urinishni CRM'ga yozamiz, shunda hamkasbingiz ham qachon qo'ng'iroq qilinganini ko'radi. Ko'tarmasa, qisqa Telegram xabar ham yozib qo'yamiz. To'g'ri vaqt, javob berilgan qo'ng'iroq. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "QAYTA QO'NG'IROQ"
+   ],
+   [
+    "1-QADAM",
+    "BIROZ KUTING"
+   ],
+   [
+    "2-QADAM",
+    "BOSHQA VAQTDA"
+   ],
+   [
+    "3-QADAM",
+    "QULAY VAQTGA AMAL"
+   ],
+   [
+    "OXIRIDA",
+    "HAR URINISHNI YOZING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qayta qo'ng'iroq qilish vaqti\n\n1⃣ Birinchi urinishdan keyin bir necha soat kuting\n2⃣ Ketma-ket qo'ng'iroq bilan bezovta qilmang\n3⃣ Kunning boshqa vaqtida urinib ko'ring\n4⃣ Talaba aytgan qulay vaqtga aniq amal qiling\n\n💡 Xulosa: Har urinishni CRM'ga yozing, shunda tizim aniq bo'ladi.",
+  "duration": 43
+ },
+ {
+  "topic": "Pulim yo'q degan arxiv talaba",
+  "voice": "Salom, jamoa! Talaba aytadi: hozir pulim yo'q... Bu ko'p uchraydigan javob. Nima qilamiz? Hurmat bilan aniqlashtiramiz. Birinchi: tushunish bilan javob beramiz va bosim qilmaymiz. Ikkinchi: hisobida pul qolganmi, CRM'dan tekshiramiz. Agar arxivga tushganiga o'ttiz kun to'lmagan bo'lsa, qaytganda hisobidagi pul kuymaydi. Buni xotirjam tushuntiramiz. Uchinchi: hozir imkoni bo'lmasa, qachon qulay bo'lishini so'raymiz va qayta aloqa sanasini qo'yamiz. O'zimizdan chegirma yoki narx o'ylab topmaymiz. Halollik, ishonch keltiradi. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "PULIM YO'Q"
+   ],
+   [
+    "1-QADAM",
+    "TUSHUNISH BILAN"
+   ],
+   [
+    "2-QADAM",
+    "BALANSNI TEKSHIRING"
+   ],
+   [
+    "3-QADAM",
+    "QACHON QULAY?"
+   ],
+   [
+    "OXIRIDA",
+    "NARX O'YLAB TOPMANG"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Pulim yo'q degan arxiv talaba\n\n1⃣ Tushunish bilan javob bering, bosim qilmang\n2⃣ CRM'da hisobida pul qolgan-qolmaganini tekshiring\n3⃣ 30 kun to'lmagan bo'lsa, pul kuymasligini tushuntiring\n4⃣ Qachon qulay bo'lishini so'rang va qayta aloqa sanasini qo'ying\n\n💡 Xulosa: O'zingizdan chegirma yoki narx o'ylab topmang, faqat haqiqatni ayting.",
+  "duration": 38
+ },
+ {
+  "topic": "Motivatsiyani eslatish: nega nemis tili",
+  "voice": "Salom, jamoa! Har bir talaba nemis tilini bir sabab bilan boshlagan. O'qish, ish, sayohat yoki Germaniyaga ketish orzusi... Bu sabab yo'qolmagan, shunchaki unutilgan. Nima qilamiz? Uni eslatamiz. Birinchi: so'raymiz, nemis tilini nima uchun boshlagan edingiz? Ikkinchi: talabaning javobini diqqat bilan tinglaymiz va maqsadi hali ham dolzarbligini so'raymiz. Uchinchi: maqsadni guruhga qaytish bilan bog'laymiz. Bu maqsadga yetish uchun to'xtagan joyingizdan davom etish kerak, deymiz. Maqsad uyg'onsa, qaror oson. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "NEGA NEMIS TILI?"
+   ],
+   [
+    "1-QADAM",
+    "SABABNI SO'RANG"
+   ],
+   [
+    "2-QADAM",
+    "MAQSAD DOLZARBMI?"
+   ],
+   [
+    "3-QADAM",
+    "GURUH BILAN BOG'LANG"
+   ],
+   [
+    "OXIRIDA",
+    "MAQSADNI UYG'OTING"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Motivatsiyani eslatish: nega nemis tili\n\n1⃣ Nemis tilini nima uchun boshlaganini so'rang\n2⃣ Javobni diqqat bilan tinglang\n3⃣ Maqsadi hali ham dolzarbligini aniqlang\n4⃣ Maqsadni guruhga qaytish bilan bog'lang\n\n💡 Xulosa: Maqsadini eslagan talaba qarorni o'zi qabul qiladi.",
+  "duration": 37
+ },
+ {
+  "topic": "Qo'ng'iroqqa tayyorgarlik",
+  "voice": "Salom, jamoa! Raqamni terishdan oldin o'ttiz soniya vaqt ajratasizmi? Shu o'ttiz soniya suhbatni o'zgartiradi. Nima qilamiz? Tayyorlanamiz. Birinchi: AmoCRM'da lid kartasini ochamiz va oldingi izohlarni o'qiymiz. Kim gaplashgan, nima deyilgan? Ikkinchi: talaba qaysi guruhda, qaysi darajada o'qiganini va qachon arxivga tushganini ko'ramiz. Uchinchi: shu ma'lumotga qarab, unga mos bir-ikki guruhni oldindan tanlab qo'yamiz. Tayyor xodim ishonchli eshitiladi va talabaga vaqtini tejaydi. Tayyorgarlik, yarim muvaffaqiyat. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "QO'NG'IROQQA TAYYORLANISH"
+   ],
+   [
+    "1-QADAM",
+    "IZOHLARNI O'QING"
+   ],
+   [
+    "2-QADAM",
+    "DARAJA VA SANA"
+   ],
+   [
+    "3-QADAM",
+    "GURUHNI OLDINDAN"
+   ],
+   [
+    "OXIRIDA",
+    "TAYYOR = ISHONCHLI"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Qo'ng'iroqqa tayyorgarlik\n\n1⃣ CRM'da lid kartasini va oldingi izohlarni o'qing\n2⃣ Talabaning guruhi, darajasi va arxiv sanasini ko'ring\n3⃣ Mos 1-2 guruhni oldindan tanlab qo'ying\n4⃣ Shundan keyingina raqamni tering\n\n💡 Xulosa: Tayyor xodim ishonchli eshitiladi.",
+  "duration": 37
+ },
+ {
+  "topic": "Rad javobini to'g'ri qabul qilish",
+  "voice": "Salom, jamoa! Talaba qat'iy aytdi: yo'q, qaytmayman... Xafa bo'lamizmi? Yo'q. Rad javobi ham ishning bir qismi. Nima qilamiz? Uni to'g'ri qabul qilamiz. Birinchi: bahslashmaymiz va bosim qilmaymiz. Talabaning qarorini hurmat qilamiz. Ikkinchi: oxirgi bir savol beramiz, qaroringizga nima ta'sir qildi? Bu ma'lumot bizga keyingi ishda kerak. Uchinchi: iliq xayrlashamiz va istasa, har doim qaytishi mumkinligini aytamiz. Sababni CRM'ga aniq yozamiz. Keyin chuqur nafas olamiz va keyingi qo'ng'iroqqa o'tamiz. Bitta yo'q, bu sizning bahoingiz emas. Ketdik!",
+  "slides": [
+   [
+    "ARXIV DARSI",
+    "RAD JAVOBI"
+   ],
+   [
+    "1-QADAM",
+    "BAHSLASHMANG"
+   ],
+   [
+    "2-QADAM",
+    "SABABNI SO'RANG"
+   ],
+   [
+    "3-QADAM",
+    "ILIQ XAYRLASHUV"
+   ],
+   [
+    "OXIRIDA",
+    "KEYINGI QO'NG'IROQ"
+   ]
+  ],
+  "caption": "🎬 Arxiv darsi: Rad javobini to'g'ri qabul qilish\n\n1⃣ Bahslashmang va bosim qilmang\n2⃣ Qaroriga nima ta'sir qilganini so'rang\n3⃣ Iliq xayrlashing, eshikni ochiq qoldiring\n4⃣ Sababni CRM'ga yozing va keyingi qo'ng'iroqqa o'ting\n\n💡 Xulosa: Rad javobi ham foydali ma'lumot beradi.",
+  "duration": 42
+ }
+]
