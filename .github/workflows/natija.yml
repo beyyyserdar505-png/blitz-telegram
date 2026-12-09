@@ -1,0 +1,20 @@
+name: Natija qilganlar jadvalini yangilash (har 6 soatda)
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # Toshkent: 05:17, 11:17, 17:17, 23:17
+  workflow_dispatch:
+concurrency:
+  group: natija-sync
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests google-auth
+      - run: python scripts/natija_sync.py
+        env:
+          AMO_TOKEN: ${{ secrets.AMO_TOKEN }}
+          NATIJA_SHEET_ID: ${{ secrets.NATIJA_SHEET_ID }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

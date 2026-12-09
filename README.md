@@ -7,6 +7,13 @@ Claude obunasiga bog'liq emas. Ikki qismdan iborat:
 | Blitz Audit kanaliga 3 ta post (motivatsiya, dumaloq video dars + izoh, skript) | GitHub Actions → `blitz-post.yml` | har kuni ~08:47 (GitHub bir necha daqiqa kechiktirishi mumkin) |
 | Sotuv1 hisoboti (rasm + PDF) | GitHub Actions → `sotuv.yml` | har kuni 12:00 |
 | Guruhsiz holati (rasm + PDF) | GitHub Actions → `guruhsiz.yml` | 2 kunda bir, 12:00 |
+| «Natija qilganlar» jadvali (amoCRM → Google Sheets) | GitHub Actions → `natija.yml` | har 6 soatda (05:17, 11:17, 17:17, 23:17) |
+
+## Natija qilganlar jadvali (`scripts/natija_sync.py`)
+amoCRM'dan «Visa / sertifikat olgan» bosqichidagi va «Natija» / «Arxiv: Sertifikat/Visa» tegli lidlarni olib,
+jadvalning «Barchasi» varag'ini qayta yozadi va «Hududlar»dagi sonlarni yangilaydi. Hudud varaqlari
+«Barchasi»dan formula bilan olinadi. Talabalar ma'lumoti repoga yozilmaydi (repo ochiq).
+Kerakli secrets: `AMO_TOKEN`, `NATIJA_SHEET_ID`, `GOOGLE_SA_JSON` (jadvalni service account email'iga **Muharrir** qilib ulashing).
 
 ## Kontent banki (`bank/`)
 - `motivation.json` — 45 oddiy + 10 dushanba (haftalik maqsad) + 10 juma (hafta yakuni)
