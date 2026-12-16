@@ -1,0 +1,31 @@
+name: Blitz-Yanvarga guruhiga post (2 kunda bir, ~09:47 Toshkent)
+on:
+  schedule:
+    - cron: "47 4 */2 * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Sana YYYY-MM-DD (bo'sh = bugun)"
+        required: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/yanvar_post.py ${{ inputs.date }}
+        env:
+          BLITZ_BOT_TOKEN: ${{ secrets.BLITZ_BOT_TOKEN }}
+          YANVAR_CHAT_ID: ${{ secrets.YANVAR_CHAT_ID }}
+      - name: Guruh ID'sini saqlash (birinchi marta)
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain bank/yanvar_chat_id.txt)" ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add bank/yanvar_chat_id.txt
+            git commit -m "Blitz-Yanvarga guruh ID"
+            git push
+          fi

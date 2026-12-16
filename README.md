@@ -7,6 +7,7 @@ Claude obunasiga bog'liq emas. Ikki qismdan iborat:
 | Blitz Audit kanaliga 3 ta post (motivatsiya, dumaloq video dars + izoh, skript) | GitHub Actions → `blitz-post.yml` | har kuni ~08:47 (GitHub bir necha daqiqa kechiktirishi mumkin) |
 | Sotuv1 hisoboti (rasm + PDF) | GitHub Actions → `sotuv.yml` | har kuni 12:00 |
 | Guruhsiz holati (rasm + PDF) | GitHub Actions → `guruhsiz.yml` | 2 kunda bir, 12:00 |
+| «Blitz-Yanvarga» guruhiga post (yanvar chegirmalari: 2+6, qaytganlarga 10%, bo'lib to'lash) | GitHub Actions → `yanvar.yml` (`scripts/yanvar_post.py`, `bank/yanvar.json`) | 2 kunda bir, ~09:47 |
 | «Natija qilganlar» jadvali (amoCRM → Google Sheets) | GitHub Actions → `natija.yml` | har 6 soatda (05:17, 11:17, 17:17, 23:17) |
 
 ## Natija qilganlar jadvali (`scripts/natija_sync.py`)
@@ -35,3 +36,6 @@ Vercel ixtiyoriy (`api/blitz-post.py` u yerda ham ishlaydi): unda `BLITZ_BOT_TOK
 ## Qo'lda sinash
 - Vercel: `curl -H "Authorization: Bearer $CRON_SECRET" "https://<domen>/api/blitz-post?dry=1"` (dry = yubormasdan nima tanlanishini ko'rsatadi)
 - GitHub: Actions → workflow → Run workflow.
+
+## Blitz-Yanvarga guruhi
+`BLITZ_BOT_TOKEN` dagi botni guruhga qo'shing (admin qilish tavsiya etiladi). Birinchi ishga tushishda guruh ID'si avtomatik topilib `bank/yanvar_chat_id.txt` ga yoziladi (bot qo'shilgandan keyin 24 soat ichida ishga tushiring: Actions → yanvar → Run workflow). Xohlasangiz `YANVAR_CHAT_ID` secret bilan ham berish mumkin.
