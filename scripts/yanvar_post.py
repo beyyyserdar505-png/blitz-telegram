@@ -99,6 +99,9 @@ def main():
         for cid, title in find_chats().items():
             print(cid, title)
         return
+    if "--save-id" in args:
+        print("Guruh ID:", chat_id())
+        return
     dates = [a for a in args if not a.startswith("--")]
     day = dt.date.fromisoformat(dates[0]) if dates else dt.datetime.now(TZ).date()
     posts = json.load(open(os.path.join(BANK, "yanvar.json"), encoding="utf-8"))

@@ -7,6 +7,10 @@ on:
       date:
         description: "Sana YYYY-MM-DD (bo'sh = bugun)"
         required: false
+      save_id_only:
+        description: "Faqat guruh ID'sini topib saqlash (post yubormaydi)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -15,7 +19,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/yanvar_post.py ${{ inputs.date }}
+      - run: python scripts/yanvar_post.py ${{ inputs.date }} ${{ inputs.save_id_only && '--save-id' || '' }}
         env:
           BLITZ_BOT_TOKEN: ${{ secrets.BLITZ_BOT_TOKEN }}
           YANVAR_CHAT_ID: ${{ secrets.YANVAR_CHAT_ID }}
