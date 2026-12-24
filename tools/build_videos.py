@@ -1,35 +1,170 @@
-"""Builds bank/videos/vNN.mp4 from bank/videos.json (run locally; needs ffmpeg + edge-tts)."""
-import os, ssl, json, asyncio, subprocess, textwrap, sys, tempfile
+"""bank/videos/vNN.mp4 — dumaloq video darslar (bank/videos.json asosida).
+
+pip install edge-tts cairocffi opencv-python-headless numpy ; ffmpeg kerak
+TTS_CA=<ca.pem> python tools/build_videos.py [raqamlar]      (VOICE=uz-UZ-SardorNeural — erkak ovozi)
+OUT=<papka> — boshqa joyga yozish (namuna uchun).
+
+Ovoz tabiiy tezlik va balandlikda olinadi: avvalgi «+8% tezlik, +6 Hz» uni sun'iy qilib qo'ygan edi.
+Slaydlar gapga mos almashadi: «Birinchi…», «Ikkinchi…», «Uchinchi…» aytilgan soniyada.
+"""
+import asyncio, json, math, os, re, ssl, subprocess, sys, tempfile
+import cairocffi as cairo
+import cv2
 import edge_tts, edge_tts.communicate as c
-from PIL import Image, ImageDraw, ImageFont
-ca = os.environ.get("TTS_CA")
-if ca:
-    c._SSL_CTX = c.SSL_CTX = ssl.create_default_context(cafile=ca)
+import numpy as np
+
+if os.environ.get("TTS_CA"):
+    c._SSL_CTX = c.SSL_CTX = ssl.create_default_context(cafile=os.environ["TTS_CA"])
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-f34, f40 = ImageFont.truetype(F, 34), ImageFont.truetype(F, 40)
-items = json.load(open(f"{ROOT}/bank/videos.json"))
-only = set(int(x) for x in sys.argv[1:])
-for i, it in enumerate(items):
-    if only and i not in only: continue
-    out = f"{ROOT}/bank/videos/v{i:02d}.mp4"
-    d = tempfile.mkdtemp()
-    asyncio.run(edge_tts.Communicate(it["voice"], "uz-UZ-SardorNeural", rate="+8%", pitch="+6Hz").save(f"{d}/a.mp3"))
-    dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{d}/a.mp3"]).decode())
-    lines = []
-    for k, (h, b) in enumerate(it["slides"]):
-        im = Image.new("RGB", (640, 640), (18, 38, 92)); dr = ImageDraw.Draw(im)
-        dr.ellipse((60, 60, 580, 580), outline=(255, 196, 0), width=6)
-        dr.text((320, 175), h, font=f34, fill=(255, 196, 0), anchor="mm")
-        ls = textwrap.wrap(b, 14); y0 = 345 - (len(ls) - 1) * 25
-        for j, l in enumerate(ls):
-            dr.text((320, y0 + j * 50), l, font=f40, fill=(255, 255, 255), anchor="mm")
-        im.save(f"{d}/s{k}.png")
-        lines += [f"file '{d}/s{k}.png'", f"duration {dur/5:.3f}"]
-    lines.append(f"file '{d}/s4.png'")
-    open(f"{d}/l.txt", "w").write("\n".join(lines) + "\n")
-    subprocess.check_call(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",f"{d}/l.txt","-i",f"{d}/a.mp3",
-        "-vf","fps=25,format=yuv420p","-s","640x640","-c:v","libx264","-preset","veryfast","-crf","30","-c:a","aac","-b:a","64k","-shortest",out])
-    it["duration"] = round(dur)
-    print(i, round(dur, 1), os.path.getsize(out)//1024, "KB", it["topic"], flush=True)
-json.dump(items, open(f"{ROOT}/bank/videos.json", "w"), ensure_ascii=False, indent=1)
+VOICE = os.environ.get("VOICE", "uz-UZ-MadinaNeural")
+OUT = os.environ.get("OUT", f"{ROOT}/bank/videos")
+W, FPS, C = 640, 30, 320
+GOLD, WHITE, FONT = (1, .77, .07), (1, 1, 1), "Montserrat"
+
+
+async def speak(text, path):
+    """Ovozni yozadi, har gap boshlanish vaqtini qaytaradi: [(soniya, matn)]."""
+    marks = []
+    with open(path, "wb") as f:
+        async for ch in edge_tts.Communicate(text, VOICE, boundary="SentenceBoundary").stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "SentenceBoundary":
+                marks.append((ch["offset"] / 1e7, ch["text"]))
+    return marks
+
+
+def cues(marks, total):
+    """5 slayd boshlanadigan soniyalar."""
+    t = [0.0]
+    for w in ("Birinchi", "Ikkinchi", "Uchinchi"):
+        hit = [m[0] for m in marks if m[1].lstrip().startswith(w)]
+        t.append(max(0, hit[0] - .15) if hit else None)
+    last = [m[0] for m in marks if m[1].lstrip().startswith(("Oxirida", "Xulosa", "Demak"))]
+    third = t[3] or 0
+    after = [m[0] for m in marks if m[0] > third + .3]
+    t.append(last[-1] - .15 if last and last[-1] > third else (after[min(1, len(after) - 1)] - .15 if after else None))
+    even = [i * total / 5 for i in range(5)]
+    for i in range(5):                                  # topilmasa yoki tartib buzilsa — teng bo'linadi
+        if t[i] is None or (i and t[i] <= t[i - 1] + 1.5):
+            t[i] = max(even[i], (t[i - 1] + 2) if i else 0)
+    return t
+
+
+def surf():
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, W)
+    return s, cairo.Context(s)
+
+
+def background():
+    s, x = surf()
+    g = cairo.RadialGradient(C, 230, 20, C, C, 430)
+    g.add_color_stop_rgb(0, .17, .29, .62); g.add_color_stop_rgb(.55, .08, .15, .38); g.add_color_stop_rgb(1, .03, .06, .18)
+    x.set_source(g); x.paint()
+    x.set_line_width(10); x.set_source_rgba(1, 1, 1, .10); x.arc(C, C, 300, 0, 2 * math.pi); x.stroke()
+    return s
+
+
+def wrap(x, text, width):
+    out, cur = [], ""
+    for w in text.split():
+        t = f"{cur} {w}".strip()
+        if x.text_extents(t)[2] > width and cur:
+            out.append(cur); cur = w
+        else:
+            cur = t
+    return out + [cur]
+
+
+def center(x, text, y, color, spacing=0):
+    if spacing:
+        ws = [x.text_extents(ch)[4] + spacing for ch in text]
+        px = C - (sum(ws) - spacing) / 2
+        for ch, w in zip(text, ws):
+            x.move_to(px, y); x.set_source_rgb(*color); x.show_text(ch); px += w
+    else:
+        e = x.text_extents(text)
+        x.move_to(C - e[2] / 2 - e[0], y); x.set_source_rgb(*color); x.show_text(text)
+
+
+def slide(k, head, body):
+    s, x = surf()
+    x.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    if 1 <= k <= 3:                                     # katta qadam raqami
+        x.set_source_rgb(*GOLD); x.arc(C, 168, 46, 0, 2 * math.pi); x.fill()
+        x.set_font_size(54); center(x, str(k), 187, (.05, .10, .28))
+    else:
+        x.set_font_size(27); center(x, "ARXIV DARSI" if k == 0 else "XULOSA", 178, GOLD, 4)
+    size = 50
+    while True:                                         # sig'adigan eng katta harf
+        x.set_font_size(size); ls = wrap(x, body, 470)
+        if (len(ls) <= 3 and max(x.text_extents(l)[2] for l in ls) <= 480) or size <= 30:
+            break
+        size -= 2
+    lh = size * 1.22; y = 330 - (len(ls) - 1) * lh / 2 + size * .35
+    for i, l in enumerate(ls):
+        center(x, l, y + i * lh, WHITE)
+    for i in range(5):                                  # qaysi slaydda turganimiz
+        x.set_source_rgba(*(GOLD if i == k else WHITE), 1 if i == k else .30)
+        x.arc(C + (i - 2) * 24, 508, 6 if i == k else 4.5, 0, 2 * math.pi); x.fill()
+    return s
+
+
+def levels(wav, n):
+    """Har kadr uchun ovoz balandligi 0..1 (to'lqin chiziqlari uchun)."""
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "12000", "-f", "s16le", "-"])
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    step = 12000 // FPS
+    r = np.array([np.sqrt((a[i * step:(i + 1) * step] ** 2).mean()) if a[i * step:(i + 1) * step].size else 0 for i in range(n)])
+    r = np.clip(r / (np.percentile(r, 95) + 1e-6), 0, 1)
+    return np.convolve(r, [.25, .5, .25], "same")
+
+
+def build(i, it):
+    d = tempfile.mkdtemp(); mp3, wav, out = f"{d}/a.mp3", f"{d}/a.wav", f"{OUT}/v{i:02d}.mp4"
+    marks = asyncio.run(speak(it["voice"], mp3))
+    # past shovqin kesiladi, balandlik tekislanadi; tezlik va ohangga tegilmaydi
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+        "highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=15:release=180,loudnorm=I=-16:TP=-1.5:LRA=9,"
+        "adelay=200,apad=pad_dur=0.5", "-ar", "48000", "-ac", "1", wav])
+    total = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav]))
+    cs = [0] + [t + .2 for t in cues(marks, total)[1:]]
+    n = int(total * FPS); lv = levels(wav, n)
+    bg, sl = background(), [slide(k, *s) for k, s in enumerate(it["slides"])]
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{W}", "-r", str(FPS), "-i", "-",
+        "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "25", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+        "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
+    s, x = surf()
+    x.set_line_cap(cairo.LINE_CAP_ROUND)
+    for f in range(n):
+        t = f / FPS; k = max(j for j in range(5) if t >= cs[j]); p = min(1, (t - cs[k]) / .45); e = 1 - (1 - p) ** 3
+        x.set_source_surface(bg, 0, 0); x.paint()
+        if k and p < 1:                                 # eskisi chapga, yangisi o'ngdan
+            x.set_source_surface(sl[k - 1], -70 * e, 0); x.paint_with_alpha(max(0, 1 - p * 2))
+        x.set_source_surface(sl[k], 70 * (1 - e) if k else 0, 0); x.paint_with_alpha(e if (k or t < .45) else 1)
+        x.set_line_width(10); x.set_source_rgb(*GOLD)   # chetdagi aylana — qancha qolgani
+        x.arc(C, C, 300, -math.pi / 2, -math.pi / 2 + 2 * math.pi * min(1, t / total)); x.stroke()
+        x.set_line_width(6)
+        for j in range(9):                              # ovoz to'lqini
+            a = lv[f] * (.45 + .55 * abs(math.sin(t * 7 + j * 1.3))) * (1 - abs(j - 4) / 7)
+            h = 4 + 26 * a; px = C + (j - 4) * 14
+            x.set_source_rgba(1, 1, 1, .85); x.move_to(px, 455 - h / 2); x.line_to(px, 455 + h / 2); x.stroke()
+        s.flush()
+        ff.stdin.write(cv2.cvtColor(np.frombuffer(s.get_data(), np.uint8).reshape(W, W, 4), cv2.COLOR_BGRA2RGB).tobytes())
+    ff.stdin.close()
+    if ff.wait():
+        raise SystemExit(f"ffmpeg xatosi: {i}")
+    it["duration"] = math.ceil(total)
+    print(i, f"{total:.1f}s", os.path.getsize(out) // 1024, "KB", [round(q, 1) for q in cs], it["topic"], flush=True)
+
+
+if __name__ == "__main__":
+    path = f"{ROOT}/bank/videos.json"
+    items = json.load(open(path, encoding="utf-8"))
+    only = {int(a) for a in sys.argv[1:]}
+    os.makedirs(OUT, exist_ok=True)
+    for i, it in enumerate(items):
+        if not only or i in only:
+            build(i, it)
+    if OUT == f"{ROOT}/bank/videos":
+        json.dump(items, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

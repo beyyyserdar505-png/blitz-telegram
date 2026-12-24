@@ -1,8 +1,6 @@
-name: Blitz kanal posti (har kuni ~08:47 Toshkent)
-# Asosiy jadval shu yerda (GitHub Actions). Vercel ixtiyoriy, kerak emas.
+name: Blitz kanal posti — qo'lda
 on:
-  schedule:
-    - cron: "47 3 * * *"
+  # Jadval: navbat.yml (aniq vaqtda). Bu yerda faqat qo'lda ishga tushirish.
   workflow_dispatch:
     inputs:
       date:

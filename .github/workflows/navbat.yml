@@ -1,0 +1,30 @@
+name: Navbatchi — hisobot va postlar o'z vaqtida
+# Har 30 daqiqada uyg'onadi; aniq vaqtni scripts/navbat.py ushlab turadi (izoh o'sha yerda).
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pip install -q requests openpyxl pypdf google-auth
+      - run: python -u scripts/navbat.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BLITZ_BOT_TOKEN: ${{ secrets.BLITZ_BOT_TOKEN }}
+          BLITZ_CHAT_ID: ${{ secrets.BLITZ_CHAT_ID }}
+          YANVAR_CHAT_ID: ${{ secrets.YANVAR_CHAT_ID }}
+          REPORT_BOT_TOKEN: ${{ secrets.REPORT_BOT_TOKEN }}
+          REPORT_CHAT_ID: ${{ secrets.REPORT_CHAT_ID }}
+          SOTUV_SHEET_ID: ${{ secrets.SOTUV_SHEET_ID }}
+          GURUHSIZ_SHEET_ID: ${{ secrets.GURUHSIZ_SHEET_ID }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}

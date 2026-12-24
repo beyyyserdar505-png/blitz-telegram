@@ -1,7 +1,6 @@
-name: Blitz-Yanvarga guruhiga post (2 kunda bir, ~09:47 Toshkent)
+name: Blitz-Yanvarga guruhiga post — qo'lda
 on:
-  schedule:
-    - cron: "47 4 */2 * *"
+  # Jadval: navbat.yml (aniq vaqtda). Bu yerda faqat qo'lda ishga tushirish.
   workflow_dispatch:
     inputs:
       date:

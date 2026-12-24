@@ -2,13 +2,18 @@
 
 Claude obunasiga bog'liq emas. Ikki qismdan iborat:
 
-| Vazifa | Qayerda | Vaqt (Toshkent) |
-|---|---|---|
-| Blitz Audit kanaliga 3 ta post (motivatsiya, dumaloq video dars + izoh, skript) | GitHub Actions → `blitz-post.yml` | har kuni ~08:47 (GitHub bir necha daqiqa kechiktirishi mumkin) |
-| Sotuv1 hisoboti (rasm + PDF) | GitHub Actions → `sotuv.yml` | har kuni 12:00 |
-| Guruhsiz holati (rasm + PDF) | GitHub Actions → `guruhsiz.yml` | 2 kunda bir, 12:00 |
-| «Blitz-Yanvarga» guruhiga post (yanvar chegirmalari: 2+6, qaytganlarga 10%, bo'lib to'lash) | GitHub Actions → `yanvar.yml` (`scripts/yanvar_post.py`, `bank/yanvar.json`) | 2 kunda bir, ~09:47 |
-| «Natija qilganlar» jadvali (amoCRM → Google Sheets) | GitHub Actions → `natija.yml` | har 6 soatda (05:17, 11:17, 17:17, 23:17) |
+| Vazifa | Vaqt (Toshkent) |
+|---|---|
+| Blitz Audit kanali: qisqa motivatsiya, dumaloq video dars, qisqa skript | har kuni 08:47 |
+| «Blitz-Yanvarga» guruhiga post | 2 kunda bir, 09:47 |
+| Arxiv sotuv xulosasi + PDF | har kuni 12:00 |
+| Guruhsiz xulosasi + PDF | 2 kunda bir, 12:00 |
+| «Natija qilganlar» jadvali (amoCRM → Google Sheets) | har 6 soatda (`natija.yml`) |
+
+Birinchi to'rttasini bitta navbatchi yuboradi: `navbat.yml` → `scripts/navbat.py`. GitHub jadvali 5–17 soat
+kechikishi mumkin, shuning uchun navbatchi oldinroq uyg'onib, aniq daqiqagacha kutib turadi. Yuborilgan sana
+`state/sent.json` da turadi (bir kunda ikki marta ketmaydi; qayta yuborish kerak bo'lsa o'sha qatorni o'chiring).
+Vaqtni o'zgartirish: `navbat.py` dagi `JOBS`. Alohida workflow'lar (`sotuv.yml`, …) faqat qo'lda ishga tushirish uchun.
 
 ## Natija qilganlar jadvali (`scripts/natija_sync.py`)
 amoCRM'dan «Visa / sertifikat olgan» bosqichidagi va «Natija» / «Arxiv: Sertifikat/Visa» tegli lidlarni olib,
@@ -18,11 +23,11 @@ Kerakli secrets: `AMO_TOKEN`, `NATIJA_SHEET_ID`, `GOOGLE_SA_JSON` (jadvalni serv
 
 ## Kontent banki (`bank/`)
 - `motivation.json` — 45 oddiy + 10 dushanba (haftalik maqsad) + 10 juma (hafta yakuni)
-- `videos.json` + `videos/vNN.mp4` — 30 ta arxiv darsi (35–45 soniya)
+- `videos.json` + `videos/vNN.mp4` — 30 ta arxiv darsi (40–50 soniya, ovoz: uz-UZ-MadinaNeural, tabiiy tezlikda)
 - `scripts.json` — 44 ta skript (11 mavzu × 4 variant)
 
 Postlar sanaga qarab tanlanadi (2026-12-10 dan boshlab), bank tugasa boshidan aylanadi.
-Yangi video qo'shish: `videos.json` ga qo'shib, `TTS_CA=... python tools/build_videos.py <raqam>`.
+Yangi video qo'shish: `videos.json` ga qo'shib, `python tools/build_videos.py <raqam>` (erkak ovozi: `VOICE=uz-UZ-SardorNeural`).
 
 ## Sozlamalar (secrets)
 Vercel ixtiyoriy (`api/blitz-post.py` u yerda ham ishlaydi): unda `BLITZ_BOT_TOKEN`, `BLITZ_CHAT_ID`, `CRON_SECRET` kerak. Ikkalasini birga yoqmang, aks holda post ikki marta chiqadi.
