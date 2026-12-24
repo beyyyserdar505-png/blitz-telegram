@@ -4,7 +4,7 @@ Claude obunasiga bog'liq emas. Ikki qismdan iborat:
 
 | Vazifa | Vaqt (Toshkent) |
 |---|---|
-| Blitz Audit kanali: qisqa motivatsiya, dumaloq video dars, qisqa skript | har kuni 08:47 |
+| Blitz Audit kanali: qisqa motivatsiya, vertikal 4K video dars, qisqa skript | har kuni 08:47 |
 | «Blitz-Yanvarga» guruhiga post | 2 kunda bir, 09:47 |
 | Arxiv sotuv xulosasi + PDF | har kuni 12:00 |
 | Guruhsiz xulosasi + PDF | 2 kunda bir, 12:00 |
@@ -23,11 +23,12 @@ Kerakli secrets: `AMO_TOKEN`, `NATIJA_SHEET_ID`, `GOOGLE_SA_JSON` (jadvalni serv
 
 ## Kontent banki (`bank/`)
 - `motivation.json` — 45 oddiy + 10 dushanba (haftalik maqsad) + 10 juma (hafta yakuni)
-- `videos.json` + `videos/vNN.mp4` — 30 ta arxiv darsi (40–50 soniya, ovoz: uz-UZ-MadinaNeural, tabiiy tezlikda)
-- `scripts.json` — 44 ta skript (11 mavzu × 4 variant)
+- `videos.json` — 30 ta arxiv darsi. `caption` — video tagidagi bitta qator, `matn` — video hali yo'q kunlar uchun qisqa dars, `video4k: true` — 4K videosi tayyor
+- Videolar (2160×3840, «Koda» ovozi) `videolar` tarmog'ida: `vNN.mp4` + `vNN.jpg` (muqova). Asosiy tarmoq yengil qolishi uchun alohida. `bank/videos/` — eski dumaloq videolar, ishlatilmaydi
+- `scripts.json` — 44 ta qisqa skript (11 mavzu × 4 variant, 165–280 belgi)
 
 Postlar sanaga qarab tanlanadi (2026-12-10 dan boshlab), bank tugasa boshidan aylanadi.
-Yangi video qo'shish: `videos.json` ga qo'shib, `python tools/build_videos.py <raqam>` (erkak ovozi: `VOICE=uz-UZ-SardorNeural`).
+Yangi video qo'shish: Drive'dan `koda_NN.wav` ni oling → `python tools/video4k.py <ovoz papkasi> <chiqish papkasi> <raqam>` → `vNN.mp4` va `vNN.jpg` ni `videolar` tarmog'iga qo'ying → `videos.json` da `video4k: true` va `duration` yozing.
 
 ## Sozlamalar (secrets)
 Vercel ixtiyoriy (`api/blitz-post.py` u yerda ham ishlaydi): unda `BLITZ_BOT_TOKEN`, `BLITZ_CHAT_ID`, `CRON_SECRET` kerak. Ikkalasini birga yoqmang, aks holda post ikki marta chiqadi.

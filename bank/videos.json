@@ -24,8 +24,10 @@
     "ANIQ KELISHUV"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qo'ng'iroq bosqichlari\n\n1⃣ Salomlashing, o'zingizni va Blitz markazini tanishtiring\n2⃣ To'xtash sababini so'rang va oxirigacha tinglang\n3⃣ Mos guruh va vaqtni taklif qiling\n4⃣ Aniq kun va guruh bo'yicha kelishib oling",
-  "duration": 47
+  "caption": "🎬 Qo'ng'iroq bosqichlari",
+  "duration": 40,
+  "matn": "🎬 Qo'ng'iroq bosqichlari\n\n1⃣ Salom va tanishtiruv\n2⃣ Sababni so'rang\n3⃣ Guruh va vaqt taklifi\n✅ Aniq kelishuv",
+  "video4k": true
  },
  {
   "topic": "Guruh va vaqt tanlab berish",
@@ -52,8 +54,10 @@
     "KAM VARIANT, TEZ QAROR"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Guruh va vaqt tanlab berish\n\n1⃣ Talabaning bo'sh vaqtini so'rang: ertalab, kunduzi yoki kechqurun\n2⃣ CRM'dan darajasini va qayerda to'xtaganini tekshiring\n3⃣ Faqat mos keladigan 1-2 guruhni taklif qiling\n4⃣ Sinov darsi yo'q: talaba to'g'ridan-to'g'ri guruhga yoziladi",
-  "duration": 47
+  "caption": "🎬 Guruh va vaqt tanlab berish",
+  "duration": 39,
+  "matn": "🎬 Guruh va vaqt tanlab berish\n\n1⃣ Bo'sh vaqtni so'rang\n2⃣ Darajani tekshiring\n3⃣ 1-2 guruh ayting\n✅ Kam variant, tez qaror",
+  "video4k": true
  },
  {
   "topic": "Keyinroq degan talabani aniq sanaga bog'lash",
@@ -80,8 +84,10 @@
     "NOANIQ VA'DA EMAS"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Keyinroq degan talabani aniq sanaga bog'lash\n\n1⃣ Keyinroq deganda qachonni nazarda tutayotganini so'rang\n2⃣ Shu vaqtga mos guruh va boshlanish kunini ayting\n3⃣ Oldindan qo'ng'iroq qilishga ruxsat oling\n4⃣ CRM'da qayta aloqa sanasini qo'ying",
-  "duration": 47
+  "caption": "🎬 Keyinroq degan talabani aniq sanaga bog'lash",
+  "duration": 44,
+  "matn": "🎬 Keyinroq degan talabani aniq sanaga bog'lash\n\n1⃣ Qachon? deb so'rang\n2⃣ Mos guruhni ayting\n3⃣ Sanani CRM'ga yozing\n✅ Noaniq va'da emas",
+  "video4k": true
  },
  {
   "topic": "Ko'tarmagan talabaga Telegram yoki SMS yozish",
@@ -108,8 +114,10 @@
     "CRM'GA IZOH QOLDIRING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Ko'tarmagan talabaga Telegram yoki SMS yozish\n\n1⃣ O'zingizni va Blitz markazini tanishtiring\n2⃣ Nega yozayotganingizni bir gapda tushuntiring\n3⃣ Qachon qo'ng'iroq qilish qulayligini so'rang\n4⃣ Xabardan keyin CRM'ga izoh va qayta aloqa sanasini qo'ying",
-  "duration": 49
+  "caption": "🎬 Ko'tarmagan talabaga Telegram yoki SMS yozish",
+  "duration": 38,
+  "matn": "🎬 Ko'tarmagan talabaga Telegram yoki SMS yozish\n\n1⃣ O'zingizni taniting\n2⃣ Sababni bir gapda\n3⃣ Oson savol bering\n✅ CRM'ga izoh qoldiring",
+  "video4k": true
  },
  {
   "topic": "CRM'da lidni to'g'ri bosqichga o'tkazish",
@@ -136,8 +144,10 @@
     "DARHOL YANGILANG"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: CRM'da lidni to'g'ri bosqichga o'tkazish\n\n1⃣ AmoCRM'da \"Audit: bo'lim\" voronkasidan lidni toping\n2⃣ Suhbat natijasiga qarab to'g'ri bosqichga o'tkazing\n3⃣ \"Uspeshniy\" faqat talaba guruhga qaytganda qo'yiladi\n4⃣ Bosqichni qo'ng'iroqdan keyin darhol yangilang",
-  "duration": 45
+  "caption": "🎬 CRM'da lidni to'g'ri bosqichga o'tkazish",
+  "duration": 34,
+  "matn": "🎬 CRM'da lidni to'g'ri bosqichga o'tkazish\n\n1⃣ Audit bo'lim voronkasi\n2⃣ Natijaga qarab\n3⃣ Qaytdi = uspeshniy\n✅ Darhol yangilang",
+  "video4k": true
  },
  {
   "topic": "AmoCRM'da foydali izoh yozish",
@@ -164,8 +174,10 @@
     "QISQA, LEKIN TO'LIQ"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: AmoCRM'da foydali izoh yozish\n\n1⃣ Nima bo'lganini yozing: ko'tardimi, kim gaplashdi\n2⃣ Talabaning sababi, e'tirozi va qulay vaqtini yozing\n3⃣ Keyingi qadamni aniq belgilang\n4⃣ Izoh hamkasb o'qisa ham tushunarli bo'lsin",
-  "duration": 49
+  "caption": "🎬 AmoCRM'da foydali izoh yozish",
+  "duration": 41,
+  "matn": "🎬 AmoCRM'da foydali izoh yozish\n\n1⃣ Nima bo'ldi?\n2⃣ Talaba nima dedi?\n3⃣ Keyingi qadam\n✅ Qisqa, lekin to'liq",
+  "video4k": true
  },
  {
   "topic": "Qayta aloqa sanasini qo'yish",
@@ -192,8 +204,10 @@
     "VAQTIDA QO'NG'IROQ"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qayta aloqa sanasini qo'yish\n\n1⃣ Sanani talaba bilan birga kelishing\n2⃣ AmoCRM'da kun va soati bilan vazifa yarating\n3⃣ Vazifaga suhbat mavzusini qisqa yozing\n4⃣ Belgilangan vaqtda albatta qo'ng'iroq qiling",
-  "duration": 50
+  "caption": "🎬 Qayta aloqa sanasini qo'yish",
+  "duration": 42,
+  "matn": "🎬 Qayta aloqa sanasini qo'yish\n\n1⃣ Talaba bilan kelishing\n2⃣ CRM'da vazifa\n3⃣ Vazifaga izoh\n✅ Vaqtida qo'ng'iroq",
+  "video4k": true
  },
  {
   "topic": "Markazga kelishini tasdiqlash",
@@ -220,8 +234,9 @@
     "BU G'AMXO'RLIK"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Markazga kelishini tasdiqlash\n\n1⃣ Suhbat oxirida kun, soat va guruhni takrorlang\n2⃣ Shu ma'lumotni Telegram yoki SMS'da yuboring\n3⃣ Dars kunidan oldin rejasi o'zgarmaganini so'rang\n4⃣ Natijani CRM'ga yozing",
-  "duration": 48
+  "caption": "🎬 Markazga kelishini tasdiqlash",
+  "duration": 48,
+  "matn": "🎬 Markazga kelishini tasdiqlash\n\n1⃣ Kun va soatni takrorlang\n2⃣ Yozma eslatma\n3⃣ Dars oldidan so'rang\n✅ Bu g'amxo'rlik"
  },
  {
   "topic": "Qaytgan talabani birinchi haftada ushlab qolish",
@@ -248,8 +263,9 @@
     "USHLAB QOLISH"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qaytgan talabani birinchi haftada ushlab qolish\n\n1⃣ Birinchi darsdan keyin qanday o'tganini so'rang\n2⃣ Qiyinchilik bo'lsa, o'qituvchi yoki mas'ulga yetkazing\n3⃣ Hafta oxirida yana holatini so'rang\n4⃣ Har bir suhbatni CRM'ga yozing",
-  "duration": 44
+  "caption": "🎬 Qaytgan talabani birinchi haftada ushlab qolish",
+  "duration": 44,
+  "matn": "🎬 Qaytgan talabani birinchi haftada ushlab qolish\n\n1⃣ 1-darsdan keyin\n2⃣ Muammoni yetkazing\n3⃣ Hafta oxiri nazorat\n✅ Ushlab qolish"
  },
  {
   "topic": "Qo'ng'iroqning birinchi o'n soniyasi",
@@ -276,8 +292,9 @@
     "KUCHLI BOSHLANISH"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qo'ng'iroqning birinchi o'n soniyasi\n\n1⃣ Ismingiz va Blitz markazini aniq ayting\n2⃣ Qo'ng'iroq sababini bir gapda tushuntiring\n3⃣ Gaplashishga ruxsat so'rang\n4⃣ Tabassum bilan gapiring, u ovozda eshitiladi",
-  "duration": 43
+  "caption": "🎬 Qo'ng'iroqning birinchi o'n soniyasi",
+  "duration": 43,
+  "matn": "🎬 Qo'ng'iroqning birinchi o'n soniyasi\n\n1⃣ Ism va markaz\n2⃣ Sabab bir gapda\n3⃣ Ruxsat so'rang\n✅ Kuchli boshlanish"
  },
  {
   "topic": "Ovoz ohangi",
@@ -304,8 +321,9 @@
     "TABASSUM BILAN"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Ovoz ohangi\n\n1⃣ Sekinroq gapiring, shoshilish asabiylikdek eshitiladi\n2⃣ Iliq ohang: majburlamang, yordam taklif qiling\n3⃣ Talabaning ohangi va tezligiga moslashing\n4⃣ Tik turib, tabassum bilan gapiring",
-  "duration": 46
+  "caption": "🎬 Ovoz ohangi",
+  "duration": 46,
+  "matn": "🎬 Ovoz ohangi\n\n1⃣ Sekinroq gapiring\n2⃣ Iliq va do'stona\n3⃣ Talabaga moslashing\n✅ Tabassum bilan"
  },
  {
   "topic": "Savol berish texnikasi",
@@ -332,8 +350,9 @@
     "BITTADAN SO'RANG"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Savol berish texnikasi\n\n1⃣ Ochiq savollar bilan boshlang: nega, qanday, nima\n2⃣ Aniqlashtiruvchi savollar bilan tafsilotni biling\n3⃣ Yopiq savol bilan qarorga olib keling\n4⃣ Bir vaqtda bitta savol bering va javobni kuting",
-  "duration": 46
+  "caption": "🎬 Savol berish texnikasi",
+  "duration": 46,
+  "matn": "🎬 Savol berish texnikasi\n\n1⃣ Ochiq savollar\n2⃣ Aniqlashtiring\n3⃣ Yopiq savol bilan\n✅ Bittadan so'rang"
  },
  {
   "topic": "Faol tinglash",
@@ -360,8 +379,9 @@
     "TINGLANG VA YECHING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Faol tinglash\n\n1⃣ Talabaning gapini bo'lmang\n2⃣ Qisqa tasdiq bering: ha, tushunaman\n3⃣ Eshitganingizni o'z so'zingiz bilan qaytaring\n4⃣ Muhim tafsilotlarni CRM'ga yozib boring",
-  "duration": 48
+  "caption": "🎬 Faol tinglash",
+  "duration": 48,
+  "matn": "🎬 Faol tinglash\n\n1⃣ Gapni bo'lmang\n2⃣ Qisqa tasdiq\n3⃣ O'z so'zingiz bilan\n✅ Tinglang va yeching"
  },
  {
   "topic": "E'tirozni qayta so'rash",
@@ -388,8 +408,9 @@
     "TAXMIN EMAS, SAVOL"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: E'tirozni qayta so'rash\n\n1⃣ E'tirozni o'z so'zingiz bilan takrorlang\n2⃣ Haqiqiy sababni aniqlashtiruvchi savol bering\n3⃣ Faqat shundan keyin yechim taklif qiling\n4⃣ E'tirozni va javobni CRM'ga yozing",
-  "duration": 48
+  "caption": "🎬 E'tirozni qayta so'rash",
+  "duration": 48,
+  "matn": "🎬 E'tirozni qayta so'rash\n\n1⃣ Takrorlang\n2⃣ Aniqlashtiring\n3⃣ Keyin yechim\n✅ Taxmin emas, savol"
  },
  {
   "topic": "Ota-ona telefon ko'targanda",
@@ -416,8 +437,9 @@
     "OTA-ONA ITTIFOQCHI"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Ota-ona telefon ko'targanda\n\n1⃣ Hurmat bilan o'zingizni va markazni tanishtiring\n2⃣ Maqsadni tushunarli tilda ayting: o'qishni davom ettirish\n3⃣ Talabaning o'zi bilan qachon gaplashish mumkinligini so'rang\n4⃣ Bahslashmang va natijani CRM'ga yozing",
-  "duration": 42
+  "caption": "🎬 Ota-ona telefon ko'targanda",
+  "duration": 42,
+  "matn": "🎬 Ota-ona telefon ko'targanda\n\n1⃣ Hurmat bilan taniting\n2⃣ Maqsadni ayting\n3⃣ Qachon gaplashamiz?\n✅ Ota-ona ittifoqchi"
  },
  {
   "topic": "Talaba boshqa markazga ketgan bo'lsa",
@@ -444,8 +466,9 @@
     "SABABNI CRM'GA YOZING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Talaba boshqa markazga ketgan bo'lsa\n\n1⃣ Talabaning tanlovini hurmat qiling, raqobatchini yomonlamang\n2⃣ U yerda nima yoqayotganini qiziqish bilan so'rang\n3⃣ Fikri o'zgarsa, guruhda kutishingizni ayting\n4⃣ Sababni CRM'ga yozing, kerak bo'lsa qayta aloqa sanasini qo'ying",
-  "duration": 47
+  "caption": "🎬 Talaba boshqa markazga ketgan bo'lsa",
+  "duration": 47,
+  "matn": "🎬 Talaba boshqa markazga ketgan bo'lsa\n\n1⃣ Tanlovni hurmat qiling\n2⃣ Nima yoqyapti?\n3⃣ Eshikni ochiq qoldiring\n✅ Sababni CRM'ga yozing"
  },
  {
   "topic": "Ish yoki o'qish jadvali tufayli to'xtagan talaba",
@@ -472,8 +495,9 @@
     "QULAY VAQTNI YOZING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Ish yoki o'qish jadvali tufayli to'xtagan talaba\n\n1⃣ Hozirgi ish yoki o'qish jadvalini batafsil so'rang\n2⃣ Bo'sh vaqtiga mos guruhlarni tekshiring\n3⃣ Mos variantni ayting va boshlash kunini kelishing\n4⃣ Mos guruh bo'lmasa, qulay vaqtini CRM'ga yozing",
-  "duration": 43
+  "caption": "🎬 Ish yoki o'qish jadvali tufayli to'xtagan talaba",
+  "duration": 43,
+  "matn": "🎬 Ish yoki o'qish jadvali tufayli to'xtagan talaba\n\n1⃣ Jadvalni so'rang\n2⃣ Mos guruh toping\n3⃣ Boshlash kuni\n✅ Qulay vaqtni yozing"
  },
  {
   "topic": "O'qituvchidan norozi bo'lgan talaba",
@@ -500,8 +524,9 @@
     "CRM'GA ANIQ YOZING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: O'qituvchidan norozi bo'lgan talaba\n\n1⃣ Aynan nima yoqmaganini batafsil so'rang\n2⃣ Fikri uchun rahmat ayting va mas'ulga yetkazing\n3⃣ Bahslashmang va o'qituvchini yomonlamang\n4⃣ Imkon bo'lsa, boshqa o'qituvchi guruhini taklif qiling",
-  "duration": 45
+  "caption": "🎬 O'qituvchidan norozi bo'lgan talaba",
+  "duration": 45,
+  "matn": "🎬 O'qituvchidan norozi bo'lgan talaba\n\n1⃣ Nima yoqmadi?\n2⃣ Rahmat ayting\n3⃣ Boshqa guruh taklifi\n✅ CRM'ga aniq yozing"
  },
  {
   "topic": "Ikki variant taklif qilish",
@@ -528,8 +553,9 @@
     "2 VARIANT = 1 QAROR"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Ikki variant taklif qilish\n\n1⃣ Talabaning vaqtiga mos ikkita guruhni tanlang\n2⃣ Ha yoki yo'q o'rniga qaysi biri qulayligini so'rang\n3⃣ Talaba tanlagach, kun va guruhni darhol tasdiqlang\n4⃣ Ikkitadan ortiq variant bermang",
-  "duration": 48
+  "caption": "🎬 Ikki variant taklif qilish",
+  "duration": 48,
+  "matn": "🎬 Ikki variant taklif qilish\n\n1⃣ Ikki guruh tanlang\n2⃣ Qaysi biri qulay?\n3⃣ Darhol tasdiqlang\n✅ 2 variant = 1 qaror"
  },
  {
   "topic": "Qo'ng'iroqni yakunlash va xulosa",
@@ -556,8 +582,9 @@
     "CRM'NI YANGILANG"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qo'ng'iroqni yakunlash va xulosa\n\n1⃣ Kelishuvni qisqa takrorlang\n2⃣ Keyingi qadamni aniq ayting\n3⃣ Savoli bor-yo'qligini so'rang va iliq xayrlashing\n4⃣ Go'shakni qo'ygach, CRM'da bosqich va izohni yangilang",
-  "duration": 48
+  "caption": "🎬 Qo'ng'iroqni yakunlash va xulosa",
+  "duration": 48,
+  "matn": "🎬 Qo'ng'iroqni yakunlash va xulosa\n\n1⃣ Kelishuvni takrorlang\n2⃣ Keyingi qadam\n3⃣ Savol va xayrlashuv\n✅ CRM'ni yangilang"
  },
  {
   "topic": "Kunlik qo'ng'iroq rejasi",
@@ -584,8 +611,9 @@
     "REJA = NATIJA"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Kunlik qo'ng'iroq rejasi\n\n1⃣ Ertalab CRM'da bugungi vazifalarni ko'ring\n2⃣ Bugun qayta aloqa sanasi bo'lganlardan boshlang\n3⃣ Qolgan lidlarni qo'ng'iroq bloklariga bo'ling\n4⃣ Kun oxirida har bir lidda keyingi qadam borligini tekshiring",
-  "duration": 43
+  "caption": "🎬 Kunlik qo'ng'iroq rejasi",
+  "duration": 43,
+  "matn": "🎬 Kunlik qo'ng'iroq rejasi\n\n1⃣ Bugungi vazifalar\n2⃣ Qo'ng'iroq bloklari\n3⃣ Kun oxiri tekshiruv\n✅ Reja = natija"
  },
  {
   "topic": "Lidlarni ustuvorlik bo'yicha saralash",
@@ -612,8 +640,9 @@
     "RAD ETGANLAR OXIRIDA"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Lidlarni ustuvorlik bo'yicha saralash\n\n1⃣ Birinchi: 30 kun to'lmagan va hisobida puli borlar\n2⃣ Ikkinchi: oldin qiziqish bildirgan iliq lidlar\n3⃣ Uchinchi: hali bog'lanilmagan yangi arxiv talabalar\n4⃣ Ko'p marta rad etganlar ro'yxat oxirida",
-  "duration": 45
+  "caption": "🎬 Lidlarni ustuvorlik bo'yicha saralash",
+  "duration": 45,
+  "matn": "🎬 Lidlarni ustuvorlik bo'yicha saralash\n\n1⃣ 30 kun to'lmaganlar\n2⃣ Qiziqish bildirganlar\n3⃣ Yangi arxivlar\n✅ Rad etganlar oxirida"
  },
  {
   "topic": "O'ttiz kun muddati yaqinlashgan talabalar",
@@ -640,8 +669,9 @@
     "PULNI SAQLAYMIZ"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: O'ttiz kun muddati yaqinlashgan talabalar\n\n1⃣ CRM'da arxivga tushgan sanani tekshiring\n2⃣ Muddati yaqinlashganlarga birinchi qo'ng'iroq qiling\n3⃣ 30 kun ichida qaytsa, pul kuymasligini xotirjam tushuntiring\n4⃣ Muddat ichida aniq guruh va boshlash kunini kelishing",
-  "duration": 41
+  "caption": "🎬 O'ttiz kun muddati yaqinlashgan talabalar",
+  "duration": 41,
+  "matn": "🎬 O'ttiz kun muddati yaqinlashgan talabalar\n\n1⃣ Sanani tekshiring\n2⃣ Birinchi navbatda\n3⃣ Muddat ichida kelishing\n✅ Pulni saqlaymiz"
  },
  {
   "topic": "Qaytgandan keyin birinchi dars kuni qo'ng'iroq",
@@ -668,8 +698,9 @@
     "IZOH YOZING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qaytgandan keyin birinchi dars kuni qo'ng'iroq\n\n1⃣ Birinchi darsdan keyin qo'ng'iroq qilib tabriklang\n2⃣ Dars va guruh haqida taassurotini so'rang\n3⃣ Muammo bo'lsa, yordam bering va yechimni kuzating\n4⃣ Javobni CRM'ga izoh qilib yozing",
-  "duration": 45
+  "caption": "🎬 Qaytgandan keyin birinchi dars kuni qo'ng'iroq",
+  "duration": 45,
+  "matn": "🎬 Qaytgandan keyin birinchi dars kuni qo'ng'iroq\n\n1⃣ Tabriklang\n2⃣ Dars qanday o'tdi?\n3⃣ Yordam taklif qiling\n✅ Izoh yozing"
  },
  {
   "topic": "Telefon raqam noto'g'ri bo'lsa",
@@ -696,8 +727,9 @@
     "LIDNI TASHLAMANG"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Telefon raqam noto'g'ri bo'lsa\n\n1⃣ CRM'da boshqa raqam bor-yo'qligini tekshiring\n2⃣ Imkon bo'lsa, Telegram orqali bog'laning\n3⃣ Begona odam ko'tarsa, xushmuomala uzr so'rang\n4⃣ Natija bo'lmasa, CRM'ga izoh yozing va mas'ulga xabar bering",
-  "duration": 44
+  "caption": "🎬 Telefon raqam noto'g'ri bo'lsa",
+  "duration": 44,
+  "matn": "🎬 Telefon raqam noto'g'ri bo'lsa\n\n1⃣ Boshqa raqam bormi?\n2⃣ Telegram orqali\n3⃣ Izoh va xabar\n✅ Lidni tashlamang"
  },
  {
   "topic": "Qayta qo'ng'iroq qilish vaqti",
@@ -724,8 +756,9 @@
     "HAR URINISHNI YOZING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qayta qo'ng'iroq qilish vaqti\n\n1⃣ Birinchi urinishdan keyin bir necha soat kuting\n2⃣ Ketma-ket qo'ng'iroq bilan bezovta qilmang\n3⃣ Kunning boshqa vaqtida urinib ko'ring\n4⃣ Talaba aytgan qulay vaqtga aniq amal qiling",
-  "duration": 49
+  "caption": "🎬 Qayta qo'ng'iroq qilish vaqti",
+  "duration": 49,
+  "matn": "🎬 Qayta qo'ng'iroq qilish vaqti\n\n1⃣ Biroz kuting\n2⃣ Boshqa vaqtda\n3⃣ Qulay vaqtga amal\n✅ Har urinishni yozing"
  },
  {
   "topic": "Pulim yo'q degan arxiv talaba",
@@ -752,8 +785,9 @@
     "NARX O'YLAB TOPMANG"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Pulim yo'q degan arxiv talaba\n\n1⃣ Tushunish bilan javob bering, bosim qilmang\n2⃣ CRM'da hisobida pul qolgan-qolmaganini tekshiring\n3⃣ 30 kun to'lmagan bo'lsa, pul kuymasligini tushuntiring\n4⃣ Qachon qulay bo'lishini so'rang va qayta aloqa sanasini qo'ying",
-  "duration": 44
+  "caption": "🎬 Pulim yo'q degan arxiv talaba",
+  "duration": 44,
+  "matn": "🎬 Pulim yo'q degan arxiv talaba\n\n1⃣ Tushunish bilan\n2⃣ Balansni tekshiring\n3⃣ Qachon qulay?\n✅ Narx o'ylab topmang"
  },
  {
   "topic": "Motivatsiyani eslatish: nega nemis tili",
@@ -780,8 +814,9 @@
     "MAQSADNI UYG'OTING"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Motivatsiyani eslatish: nega nemis tili\n\n1⃣ Nemis tilini nima uchun boshlaganini so'rang\n2⃣ Javobni diqqat bilan tinglang\n3⃣ Maqsadi hali ham dolzarbligini aniqlang\n4⃣ Maqsadni guruhga qaytish bilan bog'lang",
-  "duration": 43
+  "caption": "🎬 Motivatsiyani eslatish: nega nemis tili",
+  "duration": 43,
+  "matn": "🎬 Motivatsiyani eslatish: nega nemis tili\n\n1⃣ Sababni so'rang\n2⃣ Maqsad dolzarbmi?\n3⃣ Guruh bilan bog'lang\n✅ Maqsadni uyg'oting"
  },
  {
   "topic": "Qo'ng'iroqqa tayyorgarlik",
@@ -808,8 +843,9 @@
     "TAYYOR = ISHONCHLI"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Qo'ng'iroqqa tayyorgarlik\n\n1⃣ CRM'da lid kartasini va oldingi izohlarni o'qing\n2⃣ Talabaning guruhi, darajasi va arxiv sanasini ko'ring\n3⃣ Mos 1-2 guruhni oldindan tanlab qo'ying\n4⃣ Shundan keyingina raqamni tering",
-  "duration": 43
+  "caption": "🎬 Qo'ng'iroqqa tayyorgarlik",
+  "duration": 43,
+  "matn": "🎬 Qo'ng'iroqqa tayyorgarlik\n\n1⃣ Izohlarni o'qing\n2⃣ Daraja va sana\n3⃣ Guruhni oldindan\n✅ Tayyor = ishonchli"
  },
  {
   "topic": "Rad javobini to'g'ri qabul qilish",
@@ -836,7 +872,8 @@
     "KEYINGI QO'NG'IROQ"
    ]
   ],
-  "caption": "🎬 Arxiv darsi: Rad javobini to'g'ri qabul qilish\n\n1⃣ Bahslashmang va bosim qilmang\n2⃣ Qaroriga nima ta'sir qilganini so'rang\n3⃣ Iliq xayrlashing, eshikni ochiq qoldiring\n4⃣ Sababni CRM'ga yozing va keyingi qo'ng'iroqqa o'ting",
-  "duration": 49
+  "caption": "🎬 Rad javobini to'g'ri qabul qilish",
+  "duration": 49,
+  "matn": "🎬 Rad javobini to'g'ri qabul qilish\n\n1⃣ Bahslashmang\n2⃣ Sababni so'rang\n3⃣ Iliq xayrlashuv\n✅ Keyingi qo'ng'iroq"
  }
 ]

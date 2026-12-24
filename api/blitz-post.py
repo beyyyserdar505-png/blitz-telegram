@@ -1,4 +1,4 @@
-"""Blitz Audit kanaliga kunlik 3 ta post: motivatsiya, dumaloq video dars + izoh, qo'ng'iroq skripti.
+"""Blitz Audit kanaliga kunlik 3 ta qisqa post: motivatsiya, vertikal 4K video dars, qo'ng'iroq skripti.
 
 Vercel Cron:  GET /api/blitz-post   (Authorization: Bearer $CRON_SECRET)
 Qo'lda:       GET /api/blitz-post?date=2026-12-10&only=motiv,video,script  (+ o'sha header)
@@ -13,6 +13,7 @@ import os
 import sys
 import time
 import uuid
+import urllib.error
 import urllib.request
 import urllib.parse
 from http.server import BaseHTTPRequestHandler
@@ -20,6 +21,8 @@ from http.server import BaseHTTPRequestHandler
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANK = os.path.join(ROOT, "bank")
 START = dt.date(2026, 12, 10)  # bank shu kundan boshlab aylanadi
+VIDEO_START = dt.date(2026, 12, 25)  # 4K video darslar shu kundan 1-darsdan boshlanadi
+VIDEO_URL = "https://raw.githubusercontent.com/beyyyserdar505-png/blitz-telegram/videolar/v{:02d}.{}"  # og'ir fayllar alohida tarmoqda
 TZ = dt.timezone(dt.timedelta(hours=5))  # Asia/Tashkent
 
 
@@ -41,10 +44,10 @@ def pick(day):
     else:
         m = mot["regular"][(n + 1) % len(mot["regular"])]
     vids = _load("videos.json")
-    vi = n % len(vids)
+    vi = (day - VIDEO_START).days % len(vids)
     scripts = _load("scripts.json")
     s = scripts[n % len(scripts)]
-    return {"motiv": m, "video": vids[vi], "video_file": os.path.join(BANK, "videos", f"v{vi:02d}.mp4"), "script": s}
+    return {"motiv": m, "video": vids[vi], "video_no": vi, "script": s}
 
 
 def _multipart(fields, files):
@@ -70,7 +73,7 @@ def tg(method, fields, files=None, tries=3):
                 body, ctype = urllib.parse.urlencode(fields).encode(), "application/x-www-form-urlencoded"
             req = urllib.request.Request(url, data=body, headers={"Content-Type": ctype})
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(req, timeout=300 if files else 60) as r:
                     j = json.loads(r.read())
             except urllib.error.HTTPError as e:
                 j = json.loads(e.read() or b"{}")
@@ -84,6 +87,26 @@ def tg(method, fields, files=None, tries=3):
     return {"method": method, "ok": False, "error": last}
 
 
+def _get(url, tries=3):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r:
+                return r.read()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(5)
+
+
+def send_video(chat, no, v):
+    """Oddiy (dumaloq emas) vertikal video, tagida bitta qator sarlavha."""
+    data, thumb = _get(VIDEO_URL.format(no, "mp4")), _get(VIDEO_URL.format(no, "jpg"))
+    if len(data) < 100_000:
+        raise ValueError("video fayli buzuq")
+    return tg("sendVideo", {"chat_id": chat, "caption": v["caption"], "width": 2160, "height": 3840, "duration": v["duration"], "supports_streaming": "true"},
+              {"video": (f"dars-{no + 1}.mp4", data, "video/mp4"), "thumbnail": ("thumb.jpg", thumb, "image/jpeg")})
+
+
 def run(day=None, only=("motiv", "video", "script"), dry=False):
     day = day or dt.datetime.now(TZ).date()
     p = pick(day)
@@ -93,16 +116,17 @@ def run(day=None, only=("motiv", "video", "script"), dry=False):
         return res
     if "motiv" in only:
         res["sent"].append(tg("sendMessage", {"chat_id": chat, "text": p["motiv"]["text"]}))
-    if "video" in only and p["video"].get("ovoz") != "koda":   # yangi ovoz hali yozilmagan — sun'iy ovozli video o'rniga dars matni
-        res["sent"].append(tg("sendMessage", {"chat_id": chat, "text": p["video"]["caption"]}))
-    elif "video" in only:
-        with open(p["video_file"], "rb") as f:
-            data = f.read()
-        r = tg("sendVideoNote", {"chat_id": chat, "length": 640, "duration": p["video"].get("duration", 45)},
-               {"video_note": ("dars.mp4", data, "video/mp4")})
+    if "video" in only:
+        r = None
+        if p["video"].get("video4k"):
+            try:
+                r = send_video(chat, p["video_no"], p["video"])
+            except Exception as e:  # yuklab bo'lmadi
+                r = {"method": "sendVideo", "ok": False, "error": str(e)}
+            res["video_holati"] = r
+        if not (r and r["ok"]):    # video hali yo'q yoki ketmadi — kun darssiz qolmasin, qisqa matni chiqadi
+            r = tg("sendMessage", {"chat_id": chat, "text": p["video"]["matn"]})
         res["sent"].append(r)
-        if r["ok"]:
-            res["sent"].append(tg("sendMessage", {"chat_id": chat, "text": p["video"]["caption"]}))
     if "script" in only:
         res["sent"].append(tg("sendMessage", {"chat_id": chat, "text": p["script"]["text"]}))
     res["ok"] = all(s["ok"] for s in res["sent"])
