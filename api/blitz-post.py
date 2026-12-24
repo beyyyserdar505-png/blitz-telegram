@@ -93,7 +93,9 @@ def run(day=None, only=("motiv", "video", "script"), dry=False):
         return res
     if "motiv" in only:
         res["sent"].append(tg("sendMessage", {"chat_id": chat, "text": p["motiv"]["text"]}))
-    if "video" in only:
+    if "video" in only and p["video"].get("ovoz") != "koda":   # yangi ovoz hali yozilmagan — sun'iy ovozli video o'rniga dars matni
+        res["sent"].append(tg("sendMessage", {"chat_id": chat, "text": p["video"]["caption"]}))
+    elif "video" in only:
         with open(p["video_file"], "rb") as f:
             data = f.read()
         r = tg("sendVideoNote", {"chat_id": chat, "length": 640, "duration": p["video"].get("duration", 45)},

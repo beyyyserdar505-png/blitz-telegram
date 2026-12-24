@@ -3,6 +3,7 @@
 pip install edge-tts cairocffi opencv-python-headless numpy ; ffmpeg kerak
 TTS_CA=<ca.pem> python tools/build_videos.py [raqamlar]      (VOICE=uz-UZ-SardorNeural — erkak ovozi)
 OUT=<papka> — boshqa joyga yozish (namuna uchun).
+AUDIO=<papka> — tayyor ovozlar (koda_00.wav …): Gemini TTS «Koda» bilan yozilgan, Apps Script → ovozTayyorla. Kanalga faqat shular chiqadi.
 
 Ovoz tabiiy tezlik va balandlikda olinadi: avvalgi «+8% tezlik, +6 Hz» uni sun'iy qilib qo'ygan edi.
 Slaydlar gapga mos almashadi: «Birinchi…», «Ikkinchi…», «Uchinchi…» aytilgan soniyada.
@@ -10,10 +11,12 @@ Slaydlar gapga mos almashadi: «Birinchi…», «Ikkinchi…», «Uchinchi…» 
 import asyncio, json, math, os, re, ssl, subprocess, sys, tempfile
 import cairocffi as cairo
 import cv2
-import edge_tts, edge_tts.communicate as c
 import numpy as np
 
-if os.environ.get("TTS_CA"):
+AUDIO = os.environ.get("AUDIO", "")
+if not AUDIO:
+    import edge_tts, edge_tts.communicate as c
+if not AUDIO and os.environ.get("TTS_CA"):
     c._SSL_CTX = c.SSL_CTX = ssl.create_default_context(cafile=os.environ["TTS_CA"])
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = os.environ.get("VOICE", "uz-UZ-MadinaNeural")
@@ -32,6 +35,29 @@ async def speak(text, path):
             elif ch["type"] == "SentenceBoundary":
                 marks.append((ch["offset"] / 1e7, ch["text"]))
     return marks
+
+
+def pauses(path, text):
+    """Tayyor ovozda gap boshlanishlarini topadi: matn uzunligiga qarab taxmin → eng yaqin haqiqiy pauza."""
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"])
+    a = np.frombuffer(raw, np.int16).astype(np.float32); n = len(a) // 80
+    e = np.sqrt((a[:n * 80].reshape(n, 80) ** 2).mean(1)); quiet = e < max(np.percentile(e, 90) * .06, 30)
+    on = np.flatnonzero(~quiet); first, last = on[0] / 100, on[-1] / 100
+    gaps, i = [], 0                                     # (pauza oxiri, uzunligi), 0.18 soniyadan uzunlari
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]: j += 1
+            if j - i >= 18 and i / 100 > first and j < n: gaps.append((j / 100, (j - i) / 100))
+            i = j
+        else: i += 1
+    ss = [x for x in re.split(r"(?<=[.!?…])\s+", text) if x.strip()]
+    w = np.cumsum([0] + [len(x) + 6 for x in ss]); out = []
+    for x, k in zip(ss, w[:-1]):
+        t = first + (last - first) * k / w[-1]
+        near = [g for g in gaps if abs(g[0] - t) < 3 and (not out or g[0] > out[-1][0] + .5)]
+        out.append((min(near, key=lambda g: abs(g[0] - t) - 1.5 * min(g[1], 1))[0] if near and k else t, x))
+    return out
 
 
 def cues(marks, total):
@@ -122,7 +148,11 @@ def levels(wav, n):
 
 def build(i, it):
     d = tempfile.mkdtemp(); mp3, wav, out = f"{d}/a.mp3", f"{d}/a.wav", f"{OUT}/v{i:02d}.mp4"
-    marks = asyncio.run(speak(it["voice"], mp3))
+    ready = f"{AUDIO}/koda_{i:02d}.wav" if AUDIO else ""
+    if ready and not os.path.exists(ready):
+        return print(i, "ovoz hali tayyor emas — o'tkazib yuborildi", flush=True)
+    if ready: mp3 = ready
+    marks = pauses(ready, it["voice"]) if ready else asyncio.run(speak(it["voice"], mp3))
     # past shovqin kesiladi, balandlik tekislanadi; tezlik va ohangga tegilmaydi
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
         "highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=15:release=180,loudnorm=I=-16:TP=-1.5:LRA=9,"
@@ -155,6 +185,8 @@ def build(i, it):
     if ff.wait():
         raise SystemExit(f"ffmpeg xatosi: {i}")
     it["duration"] = math.ceil(total)
+    it.pop("ovoz", None)
+    if ready: it["ovoz"] = "koda"                       # blitz-post.py faqat shu belgili videoni yuboradi
     print(i, f"{total:.1f}s", os.path.getsize(out) // 1024, "KB", [round(q, 1) for q in cs], it["topic"], flush=True)
 
 
