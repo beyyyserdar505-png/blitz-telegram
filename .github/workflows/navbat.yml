@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "11,41 * * * *"
   workflow_dispatch:
+    inputs:
+      tekshir:
+        description: "Faqat tekshirish: hech narsa yuborilmaydi"
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
@@ -17,7 +22,14 @@ jobs:
           git config user.name "github-actions"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pip install -q requests openpyxl pypdf google-auth
-      - run: python -u scripts/navbat.py
+      - if: ${{ inputs.tekshir }}
+        run: python scripts/navbat.py --dry && python scripts/sheet_report.py sotuv --check && python scripts/sheet_report.py guruhsiz --check
+        env:
+          SOTUV_SHEET_ID: ${{ secrets.SOTUV_SHEET_ID }}
+          GURUHSIZ_SHEET_ID: ${{ secrets.GURUHSIZ_SHEET_ID }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+      - if: ${{ !inputs.tekshir }}
+        run: python -u scripts/navbat.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BLITZ_BOT_TOKEN: ${{ secrets.BLITZ_BOT_TOKEN }}

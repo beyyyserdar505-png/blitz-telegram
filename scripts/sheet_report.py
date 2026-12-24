@@ -1,6 +1,6 @@
 """Google Sheets varag'idan qisqa xulosa + to'liq PDF ni Telegram'ga yuboradi.
 
-python scripts/sheet_report.py sotuv|guruhsiz [--dry fayl.xlsx]
+python scripts/sheet_report.py sotuv|guruhsiz [--dry fayl.xlsx | --check]
 Muhit: REPORT_BOT_TOKEN, REPORT_CHAT_ID, SOTUV_SHEET_ID / GURUHSIZ_SHEET_ID, ixtiyoriy GOOGLE_SA_JSON.
 GOOGLE_SA_JSON bo'lmasa, jadval "havolasi bor har kim ko'ra oladi" bo'lishi kerak.
 DIQQAT: repo ochiq — jurnalga (print) xulosa matni yoki ism-telefon yozilmaydi.
@@ -25,7 +25,8 @@ REPORTS = {
     "sotuv": {"id_env": "SOTUV_SHEET_ID", "tab": "Sotuv1", "pdf": "Sotuv_{d}.pdf"},
     "guruhsiz": {"id_env": "GURUHSIZ_SHEET_ID", "tab": "Guruhsiz", "pdf": "Guruhsiz_{d}.pdf"},
 }
-b = lambda x: f"<b>{html.escape(str(x))}</b>"
+esc = lambda x: html.escape(str(x), quote=False)
+b = lambda x: f"<b>{esc(x)}</b>"
 s = lambda x: re.sub(r"\s+", " ", str(x if x is not None else "")).strip()
 
 
@@ -54,7 +55,7 @@ def tab(wb, name):
 
 
 def pairs(c, n=None):
-    return " · ".join(f"{html.escape(k)} {v}" for k, v in c.most_common(n))
+    return " · ".join(f"{esc(k)} {v}" for k, v in c.most_common(n))
 
 
 def sotuv(wb, today):
@@ -82,7 +83,7 @@ def sotuv(wb, today):
     out += ["", "👤 " + pairs(who), "🏢 " + pairs(br, 4)]
     weak = [(k, v) for k, v in reversed(br.most_common()) if v <= max(br.values()) * 0.3][:3]
     if weak:
-        out.append("⚠️ Sust: " + " · ".join(f"{html.escape(k)} {v}" for k, v in weak))
+        out.append("⚠️ Sust: " + " · ".join(f"{esc(k)} {v}" for k, v in weak))
     return "\n".join(out)
 
 
@@ -110,7 +111,7 @@ def guruhsiz(wb, today):
         f = sum(1 for r in rows if r[0] == h and "Faol" in r[3])
         k = sum(1 for r in rows if r[0] == h and "Faol" not in r[3] and "Sinov" not in r[3])
         p = plan.get(h)
-        out.append(f"👤 {html.escape(h)}: {b(f)}" + (f"/{p} ({round(f / p * 100)}%)" if p else " faol") + f" · kelmadi {k}")
+        out.append(f"👤 {esc(h)}: {b(f)}" + (f"/{p} ({round(f / p * 100)}%)" if p else " faol") + f" · kelmadi {k}")
     lost = collections.Counter(r[2] for r in rows if r[2] and "Faol" not in r[3] and "Sinov" not in r[3])
     if lost:
         out += ["", "⚠️ Ko'p kelmagan: " + pairs(lost, 3)]
@@ -158,9 +159,14 @@ def tg(method, data, files=None):
     return False
 
 
-def main(kind, dry=None):
+def main(kind, dry=None, check=False):
     cfg, today = REPORTS[kind], dt.datetime.now(TZ).date()
     make = {"sotuv": sotuv, "guruhsiz": guruhsiz}[kind]
+    if check:   # yubormaydi: jadval o'qilyaptimi va xulosa tuzilyaptimi — faqat hajmi ko'rsatiladi
+        sheet = os.environ[cfg["id_env"]].strip()
+        text = make(openpyxl.load_workbook(io.BytesIO(export(sheet, "xlsx")), data_only=True), today)
+        print(kind, "xulosa", len(text), "belgi,", text.count("\n") + 1, "qator; PDF", len(pages(export(sheet, "pdf"), kind)) // 1024, "KB")
+        return 0
     if dry:
         print(make(openpyxl.load_workbook(dry, data_only=True), today))
         return 0
@@ -196,4 +202,4 @@ def pages(data, kind):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    sys.exit(main(a[0], a[a.index("--dry") + 1] if "--dry" in a else None))
+    sys.exit(main(a[0], a[a.index("--dry") + 1] if "--dry" in a else None, "--check" in a))
