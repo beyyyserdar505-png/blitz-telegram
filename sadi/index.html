@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob: 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src wss://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#0b1f2a">
+<meta name="theme-color" content="#03070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sadi">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="setup" hidden>
@@ -28,12 +28,13 @@
   <button id="save">Saqlash</button>
 </main>
 <main id="talk" hidden>
-  <header><h1>Sadi</h1><button id="edit" class="plain">Kalit</button></header>
-  <button id="orb" aria-label="Suhbatni boshlash"><span id="orbText">Boshlash</span></button>
-  <p id="state" role="status">Tugmani bir marta bosing va gapiring</p>
+  <header><span>SADI</span><button id="edit" class="plain">Kalit</button></header>
+  <button id="orb" aria-label="Suhbatni boshlash"><canvas id="core" aria-hidden="true"></canvas></button>
+  <p id="state" role="status">Boshlash uchun yadroga tegining</p>
   <div id="log" aria-live="off"></div>
   <footer id="speed"></footer>
 </main>
-<script src="app.js"></script>
+<script src="core.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

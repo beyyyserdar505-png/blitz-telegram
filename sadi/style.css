@@ -1,22 +1,23 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{background:#0b1f2a;color:#f2f7f5;font:17px/1.5 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{background:#03070d;color:#f2f7f5;font:17px/1.5 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:560px;height:100dvh;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:14px}
 h1{font-size:34px;line-height:1.1}
 header{display:flex;justify-content:space-between;align-items:center}
 label{font-weight:600}
-textarea,input{width:100%;font:16px/1.4 inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #3b5b69;background:#12303e;color:inherit}
-button{font:600 18px/1 inherit;font-size:18px;min-height:48px;border:0;border-radius:14px;background:#ffb52e;color:#1b1300;cursor:pointer}
+textarea,input{width:100%;font:16px/1.4 inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #1f4a63;background:#0b1a26;color:inherit}
+button{font:600 18px/1 inherit;font-size:18px;min-height:48px;border:0;border-radius:14px;background:#46c8ff;color:#001019;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .plain{background:none;color:#a9c4cd;padding:0 8px}
 #bad{color:#ffb3a6}
-#orb{--v:0;width:190px;height:190px;flex:none;border-radius:50%;margin:10px auto;font-size:22px;box-shadow:0 0 0 calc(var(--v)*42px) #ffb52e40;transition:background .25s}
-#orb.on{background:#38c6a5;box-shadow:0 0 0 calc(var(--v)*42px) #38c6a540}
-#orb.speak{background:#ff7d5c;box-shadow:0 0 0 calc(var(--v)*42px) #ff7d5c40}
-#orb.wait{background:#6d8894}
-#state{text-align:center;color:#d3e2e5;min-height:3em}
-#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-#log p{max-width:88%;padding:9px 13px;border-radius:14px;background:#12303e;overflow-wrap:anywhere}
-#log p.me{align-self:flex-end;background:#24505f}
-#speed{color:#8aa7b1;font-size:13px;min-height:1.5em;text-align:center}
+#talk{align-items:center}
+#talk header{width:100%;color:#7fb4cc;letter-spacing:.35em}
+#talk .plain{font-weight:400;font-size:15px;color:#7fa3b3}
+#orb{flex:none;width:min(88vw,54dvh,460px);aspect-ratio:1;margin:auto 0 0;padding:0;border-radius:50%;background:none;-webkit-tap-highlight-color:transparent}
+#core{display:block;width:100%;height:100%}
+#state{text-align:center;color:#8fc3da;font-size:16px;min-height:1.5em}
+#log{width:100%;height:24dvh;margin-bottom:auto;display:flex;flex-direction:column;gap:10px;text-align:center}
+#log p{max-height:15dvh;overflow-y:auto;overflow-wrap:anywhere;font-size:19px;line-height:1.4;color:#f0f8fc}
+#log p.me{max-height:3.2em;font-size:15px;color:#7fa3b3}
+#speed{color:#5f8496;font-size:13px;min-height:1.5em}

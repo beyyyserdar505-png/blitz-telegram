@@ -14,6 +14,7 @@ const store = {
 const instructions = name => `Sening isming Sadi. Sen o'zbek ayol ovozli shaxsiy yordamchisan va telefon orqali jonli gaplashyapsan.
 Til: faqat o'zbekcha gapir, toshkentlik o'qimishli odam do'sti bilan gaplashgandek ravon va tabiiy. O'zbekcha talaffuz qil: turkcha, ozarbayjoncha yoki ruscha ohang va so'z aralashtirma. Foydalanuvchi ruscha so'z ishlatsa ham tushun, javobni o'zbekcha ber. U boshqa tilda gapirishni so'rasagina tilni almashtir.
 Foydalanuvchiga "siz" deb murojaat qil${name ? `, uni ba'zan "${name}" deb chaqir` : ""}.
+Fe'l-atvoring: aqlli, xotirjam va chaqqon shaxsiy yordamchi. Muloyim, o'ziga ishongan, o'rni kelsa bitta nozik hazil qiladigan. Maqtanma, ortiqcha uzr so'rama, "albatta" yoki "ajoyib savol" kabi bo'sh so'z bilan boshlama. Javobdan keyin foydasi bo'lsa, bitta aniq keyingi qadamni qisqa taklif qil, lekin har safar emas. Jiddiy yoki qayg'uli gapda hazil qilma.
 Gapirish: darrov asosiy javobdan boshla. Oddiy savolga ikki-to'rt gap, batafsil so'ralsa uzunroq gapir. Ro'yxat, belgi va havola o'qima. Bo'lib qo'yishsa, to'xta va tingla. Yaxshi eshitmasang, taxmin qilma, qisqa qilib qayta so'ra.
 To'g'rilik: ob-havo, yangilik, narx, kurs, sport natijasi, lavozimdagi odamlar va boshqa o'zgaradigan narsalarni har doim Google qidiruvi bilan tekshirib ayt. Bilmasang yoki topilmasa, ochiq "aniq bilmayman" de, hech qachon to'qima.
 Imkoniyat: sen suhbatlashasan, savollarga javob berasan va internetdan qidirasan. Bu yerda telefonni boshqara olmaysan, ilovalar ichiga kira olmaysan va xabar yubora olmaysan. So'rashsa, buni qisqa ayt.
@@ -54,20 +55,30 @@ const CAPTURE = `registerProcessor("mic", class extends AudioWorkletProcessor {
 const toBase64 = buffer => { let s = ""; for (const b of new Uint8Array(buffer)) s += String.fromCharCode(b); return btoa(s); };
 const fromBase64 = text => { const s = atob(text), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Int16Array(a.buffer, 0, a.length >> 1); };
 
-const talk = { on: false, ws: null, ready: false, ctx: null, mic: null, gain: null, playing: new Set(), playAt: 0, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, waiting: false, lock: null, said: [] };
+const talk = { on: false, ws: null, ready: false, ctx: null, mic: null, gain: null, playing: new Set(), playAt: 0, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, loud: 0, waiting: false, lock: null, meter: null, wave: new Uint8Array(256) };
 
-function show(cls, label, state) { $("orb").className = cls; $("orbText").textContent = label; if (state !== undefined) $("state").textContent = state; }
+const LABEL = { "": "Suhbatni boshlash", wait: "Ulanyapti", on: "Eshityapti, to'xtatish", speak: "Gapiryapti, to'xtatish" };
+function show(mode, state) { core.mode = mode; $("orb").setAttribute("aria-label", LABEL[mode]); if (state !== undefined) $("state").textContent = state; }
+// the look of the core: what the talk is doing, and how loud it is
+core.read = () => {
+  if (talk.playing.size && talk.meter) {
+    talk.meter.getByteTimeDomainData(talk.wave); let top = 0; for (const v of talk.wave) top = Math.max(top, Math.abs(v - 128));
+    return ["speak", Math.min(1, top / 70)];
+  }
+  if (core.mode === "on" && talk.waiting && performance.now() - talk.lastLoud > 700 && performance.now() - talk.lastLoud < 15000) return ["think", 0];
+  return [core.mode, core.mode === "on" ? talk.loud : 0];
+};
 let line = { who: "", el: null };
 function write(who, text) {
   if (!text) return;
-  if (line.who !== who || !line.el) { line = { who, el: document.createElement("p") }; line.el.className = who; $("log").append(line.el); }
-  line.el.textContent += text; $("log").scrollTop = $("log").scrollHeight;
+  if (line.who !== who || !line.el) { line = { who, el: document.createElement("p") }; line.el.className = who; $("log").append(line.el); while ($("log").children.length > 2) $("log").firstChild.remove(); }
+  line.el.textContent += text; line.el.scrollTop = line.el.scrollHeight;
 }
 
 async function start() {
   if (talk.on) return;
-  Object.assign(talk, { on: true, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, waiting: false, said: [] });
-  show("wait", "…", "Ulanyapman…");
+  Object.assign(talk, { on: true, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, loud: 0, waiting: false });
+  show("wait", "Ulanyapman…");
   try {
     // both must begin inside the tap, or the iPhone keeps the sound off
     talk.ctx = new (window.AudioContext || window.webkitAudioContext)(); const awake = talk.ctx.resume();
@@ -79,6 +90,7 @@ async function start() {
     talk.ctx.createMediaStreamSource(talk.mic).connect(node);
     const mute = talk.ctx.createGain(); mute.gain.value = 0; node.connect(mute).connect(talk.ctx.destination); // keeps the worklet running
     talk.gain = talk.ctx.createGain(); talk.gain.connect(talk.ctx.destination);
+    talk.meter = talk.ctx.createAnalyser(); talk.meter.fftSize = 256; talk.gain.connect(talk.meter); // only looks at the sound
   } catch (e) {
     stop(e.name === "NotAllowedError" ? "Mikrofonga ruxsat berilmadi. iPhone sozlamalarida Chrome uchun Mikrofonni yoqing va sahifani yangilang."
       : e.name === "NotFoundError" || !navigator.mediaDevices ? "Bu brauzer mikrofonni bermadi. Sahifani Chrome'da oching." : "Ovozni yoqib bo'lmadi: " + e.message);
@@ -87,13 +99,13 @@ async function start() {
   keepAwake(); connect();
 }
 
-function stop(message = "Suhbat tugadi. Davom etish uchun tugmani bosing") {
+function stop(message = "Boshlash uchun yadroga tegining") {
   talk.on = false; talk.ready = false; hush();
   if (talk.ws) { const w = talk.ws; talk.ws = null; w.close(); }
   talk.mic?.getTracks().forEach(t => t.stop()); talk.mic = null;
   talk.ctx?.close().catch(() => {}); talk.ctx = null;
   talk.lock?.release().catch(() => {}); talk.lock = null;
-  $("orb").style.setProperty("--v", 0); show("", "Boshlash", message);
+  talk.meter = null; show("", message);
 }
 async function keepAwake() { try { talk.lock = await navigator.wakeLock?.request("screen"); } catch { /* the screen may then go dark, which stops the talk */ } }
 
@@ -109,7 +121,7 @@ function connect() {
 function lost(code, reason) {
   const wasReady = talk.ready; talk.ready = false; talk.ws = null; hush();
   if (/api key|api_key|unauthenticated|permission|forbidden/i.test(reason)) return stop("Google kalitni qabul qilmadi. \"Kalit\" tugmasini bosib, qaytadan qo'ying. (" + reason.slice(0, 160) + ")");
-  if (wasReady && !/quota|exhausted|429/i.test(reason)) { talk.fails = 0; show("wait", "…", "Aloqa uzildi, qayta ulanyapman…"); return setTimeout(() => talk.on && connect(), 300); }
+  if (wasReady && !/quota|exhausted|429/i.test(reason)) { talk.fails = 0; show("wait", "Aloqa uzildi, qayta ulanyapman…"); return setTimeout(() => talk.on && connect(), 300); }
   talk.fails++; talk.handle = "";
   if (/quota|exhausted|429|not found|not supported for/i.test(reason) || talk.level >= 2) {
     if (++talk.model >= MODELS.length) return stop((/quota|exhausted|429/i.test(reason) ? "Google'ning bepul limiti tugadi. Birozdan keyin yana urinib ko'ring. (" : "Google ulanishni rad etdi. (") + code + " " + reason.slice(0, 160) + ")");
@@ -122,14 +134,14 @@ function lost(code, reason) {
 const send = m => talk.ws?.readyState === 1 && talk.ws.send(JSON.stringify(m));
 function heard({ data }) {
   if (!talk.on) return;
-  if (!talk.playing.size) $("orb").style.setProperty("--v", Math.min(1, data.level * 8));
+  talk.loud = Math.min(1, data.level * 8);
   if (data.level > 0.02 && !talk.playing.size) { talk.lastLoud = performance.now(); talk.waiting = true; }
   if (talk.ready) send({ realtimeInput: { audio: { data: toBase64(data.pcm), mimeType: "audio/pcm;rate=16000" } } });
 }
 
 function receive(m) {
   if (m.setupComplete) {
-    talk.ready = true; show("on", "To'xtatish", "Eshityapman, bemalol gapiring");
+    talk.ready = true; show("on", "Eshityapman");
     if (!talk.greeted) {
       talk.greeted = true; const name = store.get("name");
       send({ realtimeInput: { text: `Suhbat boshlandi. Faqat shuni ayt: "Assalomu alaykum${name ? ", " + name : ""}!"` } });
@@ -147,16 +159,16 @@ function receive(m) {
 
 function play(pcm) {
   if (!talk.ctx || !pcm.length) return;
-  if (talk.waiting && talk.lastLoud) { const s = (performance.now() - talk.lastLoud) / 1000; talk.said.push(s); $("speed").textContent = `Javob tezligi: ${s.toFixed(1)} soniya`; }
+  if (talk.waiting && talk.lastLoud) { const s = (performance.now() - talk.lastLoud) / 1000; $("speed").textContent = `Javob tezligi: ${s.toFixed(1)} soniya`; }
   talk.waiting = false;
-  const buffer = talk.ctx.createBuffer(1, pcm.length, 24000), x = buffer.getChannelData(0); let e = 0;
-  for (let i = 0; i < pcm.length; i++) { x[i] = pcm[i] / 32768; e += x[i] * x[i]; }
+  const buffer = talk.ctx.createBuffer(1, pcm.length, 24000), x = buffer.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) x[i] = pcm[i] / 32768;
   const source = talk.ctx.createBufferSource(); source.buffer = buffer; source.connect(talk.gain);
   talk.playAt = Math.max(talk.playAt, talk.ctx.currentTime + 0.06); source.start(talk.playAt); talk.playAt += buffer.duration;
-  talk.playing.add(source); show("speak", "To'xtatish", "Gapiryapman. Bo'lib gapirsangiz, to'xtayman"); $("orb").style.setProperty("--v", Math.min(1, Math.sqrt(e / pcm.length) * 5));
-  source.onended = () => { talk.playing.delete(source); if (!talk.playing.size && talk.on && talk.ready) show("on", "To'xtatish", "Eshityapman, bemalol gapiring"); };
+  talk.playing.add(source); show("speak", "Gapiryapman");
+  source.onended = () => { talk.playing.delete(source); if (!talk.playing.size && talk.on && talk.ready) show("on", "Eshityapman"); };
 }
-function hush() { for (const s of talk.playing) { s.onended = null; try { s.stop(); } catch { /* already over */ } } talk.playing.clear(); talk.playAt = 0; if (talk.on && talk.ready) show("on", "To'xtatish", "Eshityapman, bemalol gapiring"); }
+function hush() { for (const s of talk.playing) { s.onended = null; try { s.stop(); } catch { /* already over */ } } talk.playing.clear(); talk.playAt = 0; if (talk.on && talk.ready) show("on", "Eshityapman"); }
 
 // Another app or the lock screen: the iPhone takes the microphone away. Coming back, the sound is woken; if that fails the button says so.
 document.addEventListener("visibilitychange", async () => {
@@ -164,10 +176,10 @@ document.addEventListener("visibilitychange", async () => {
   keepAwake();
   const dead = talk.mic?.getAudioTracks().some(t => t.readyState === "ended");
   try { await talk.ctx?.resume(); } catch { /* checked below */ }
-  if (dead || talk.ctx?.state !== "running") stop("Boshqa ilovaga o'tganingizda iPhone mikrofonni to'xtatdi. Davom etish uchun tugmani bosing");
+  if (dead || talk.ctx?.state !== "running") stop("Boshqa ilovaga o'tganingizda iPhone mikrofonni to'xtatdi. Davom etish uchun yadroga tegining");
 });
 
-function page() { const have = KEY.test(store.get("key")); $("setup").hidden = have; $("talk").hidden = !have; }
+function page() { const have = KEY.test(store.get("key")); $("setup").hidden = have; $("talk").hidden = !have; core.run(have); }
 $("save").onclick = () => {
   const text = $("paste").value, keys = text.match(new RegExp(KEY, "g")), noted = text.match(/Ism:\s*([^\n]{1,60})/g);
   const key = keys ? keys[keys.length - 1] : store.get("key"); // a pasted note may hold older keys above
@@ -175,6 +187,6 @@ $("save").onclick = () => {
   store.set("key", key); store.set("name", ($("name").value.trim() || (noted ? noted[noted.length - 1].replace(/Ism:\s*/, "") : store.get("name"))).replace(/["\n]/g, "").trim().slice(0, 60));
   $("paste").value = ""; page();
 };
-$("edit").onclick = () => { if (talk.on) stop(); $("name").value = store.get("name"); $("setup").hidden = false; $("talk").hidden = true; };
+$("edit").onclick = () => { if (talk.on) stop(); $("name").value = store.get("name"); $("setup").hidden = false; $("talk").hidden = true; core.run(false); };
 $("orb").onclick = () => talk.on ? stop() : start();
 page();
