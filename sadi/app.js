@@ -1,0 +1,180 @@
+"use strict";
+// Sadi: a live voice talk in Uzbek with Gemini's Live API. There is no server of its own: the page talks straight to Google.
+// The key is typed in by the person and kept only in this browser.
+const URL_LIVE = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
+const MODELS = ["gemini-4-live", "gemini-3.8-live"]; // the second one when the first is refused or used up
+const VOICE = "Leda";
+const KEY = /(AIza|AQ\.)[A-Za-z0-9_.\-]{20,}/;
+const $ = id => document.getElementById(id);
+const store = {
+  get: k => { try { return localStorage.getItem("sadi." + k) || ""; } catch { return ""; } },
+  set: (k, v) => { try { localStorage.setItem("sadi." + k, v); } catch { /* private mode: asked again next time */ } },
+};
+
+const instructions = name => `Sening isming Sadi. Sen o'zbek ayol ovozli shaxsiy yordamchisan va telefon orqali jonli gaplashyapsan.
+Til: faqat o'zbekcha gapir, toshkentlik o'qimishli odam do'sti bilan gaplashgandek ravon va tabiiy. O'zbekcha talaffuz qil: turkcha, ozarbayjoncha yoki ruscha ohang va so'z aralashtirma. Foydalanuvchi ruscha so'z ishlatsa ham tushun, javobni o'zbekcha ber. U boshqa tilda gapirishni so'rasagina tilni almashtir.
+Foydalanuvchiga "siz" deb murojaat qil${name ? `, uni ba'zan "${name}" deb chaqir` : ""}.
+Gapirish: darrov asosiy javobdan boshla. Oddiy savolga ikki-to'rt gap, batafsil so'ralsa uzunroq gapir. Ro'yxat, belgi va havola o'qima. Bo'lib qo'yishsa, to'xta va tingla. Yaxshi eshitmasang, taxmin qilma, qisqa qilib qayta so'ra.
+To'g'rilik: ob-havo, yangilik, narx, kurs, sport natijasi, lavozimdagi odamlar va boshqa o'zgaradigan narsalarni har doim Google qidiruvi bilan tekshirib ayt. Bilmasang yoki topilmasa, ochiq "aniq bilmayman" de, hech qachon to'qima.
+Imkoniyat: sen suhbatlashasan, savollarga javob berasan va internetdan qidirasan. Bu yerda telefonni boshqara olmaysan, ilovalar ichiga kira olmaysan va xabar yubora olmaysan. So'rashsa, buni qisqa ayt.
+Hozir: ${new Date().toString()}. Foydalanuvchi, aksini aytmasa, Toshkentda.`;
+
+// level 0 is the full setup; Google closes the connection when it does not like a field, then a plainer one is tried
+function setupMessage(model, level, name, handle) {
+  const setup = {
+    model: "models/" + model,
+    generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } } },
+    systemInstruction: { parts: [{ text: instructions(name) }] },
+  };
+  if (level < 2) Object.assign(setup, { inputAudioTranscription: {}, outputAudioTranscription: {}, tools: [{ googleSearch: {} }] });
+  if (level < 1) Object.assign(setup, {
+    realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: 600 } },
+    contextWindowCompression: { slidingWindow: {} }, sessionResumption: handle ? { handle } : {},
+  });
+  return { setup };
+}
+
+const CAPTURE = `registerProcessor("mic", class extends AudioWorkletProcessor {
+  constructor() { super(); this.pos = 0; this.sum = 0; this.n = 0; this.out = []; }
+  process(inputs) {
+    const x = inputs[0][0]; if (!x) return true;
+    for (const v of x) { // average down to 16000 samples a second
+      this.sum += v; this.n++; this.pos += 16000 / sampleRate;
+      if (this.pos >= 1) { this.pos -= 1; this.out.push(this.sum / this.n); this.sum = this.n = 0; }
+    }
+    if (this.out.length >= 640) { // 40 ms
+      const pcm = new Int16Array(this.out.length); let e = 0;
+      this.out.forEach((v, i) => { e += v * v; pcm[i] = Math.max(-1, Math.min(1, v)) * 32767; });
+      this.port.postMessage({ pcm: pcm.buffer, level: Math.sqrt(e / pcm.length) }, [pcm.buffer]); this.out = [];
+    }
+    return true;
+  }
+});`;
+
+const toBase64 = buffer => { let s = ""; for (const b of new Uint8Array(buffer)) s += String.fromCharCode(b); return btoa(s); };
+const fromBase64 = text => { const s = atob(text), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Int16Array(a.buffer, 0, a.length >> 1); };
+
+const talk = { on: false, ws: null, ready: false, ctx: null, mic: null, gain: null, playing: new Set(), playAt: 0, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, waiting: false, lock: null, said: [] };
+
+function show(cls, label, state) { $("orb").className = cls; $("orbText").textContent = label; if (state !== undefined) $("state").textContent = state; }
+let line = { who: "", el: null };
+function write(who, text) {
+  if (!text) return;
+  if (line.who !== who || !line.el) { line = { who, el: document.createElement("p") }; line.el.className = who; $("log").append(line.el); }
+  line.el.textContent += text; $("log").scrollTop = $("log").scrollHeight;
+}
+
+async function start() {
+  if (talk.on) return;
+  Object.assign(talk, { on: true, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, waiting: false, said: [] });
+  show("wait", "…", "Ulanyapman…");
+  try {
+    // both must begin inside the tap, or the iPhone keeps the sound off
+    talk.ctx = new (window.AudioContext || window.webkitAudioContext)(); const awake = talk.ctx.resume();
+    talk.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    await awake;
+    const code = URL.createObjectURL(new Blob([CAPTURE], { type: "text/javascript" })); await talk.ctx.audioWorklet.addModule(code); URL.revokeObjectURL(code);
+    if (!talk.on) return;
+    const node = new AudioWorkletNode(talk.ctx, "mic"); node.port.onmessage = heard;
+    talk.ctx.createMediaStreamSource(talk.mic).connect(node);
+    const mute = talk.ctx.createGain(); mute.gain.value = 0; node.connect(mute).connect(talk.ctx.destination); // keeps the worklet running
+    talk.gain = talk.ctx.createGain(); talk.gain.connect(talk.ctx.destination);
+  } catch (e) {
+    stop(e.name === "NotAllowedError" ? "Mikrofonga ruxsat berilmadi. iPhone sozlamalarida Chrome uchun Mikrofonni yoqing va sahifani yangilang."
+      : e.name === "NotFoundError" || !navigator.mediaDevices ? "Bu brauzer mikrofonni bermadi. Sahifani Chrome'da oching." : "Ovozni yoqib bo'lmadi: " + e.message);
+    return;
+  }
+  keepAwake(); connect();
+}
+
+function stop(message = "Suhbat tugadi. Davom etish uchun tugmani bosing") {
+  talk.on = false; talk.ready = false; hush();
+  if (talk.ws) { const w = talk.ws; talk.ws = null; w.close(); }
+  talk.mic?.getTracks().forEach(t => t.stop()); talk.mic = null;
+  talk.ctx?.close().catch(() => {}); talk.ctx = null;
+  talk.lock?.release().catch(() => {}); talk.lock = null;
+  $("orb").style.setProperty("--v", 0); show("", "Boshlash", message);
+}
+async function keepAwake() { try { talk.lock = await navigator.wakeLock?.request("screen"); } catch { /* the screen may then go dark, which stops the talk */ } }
+
+function connect() {
+  const ws = new WebSocket(URL_LIVE + encodeURIComponent(store.get("key"))); ws.binaryType = "arraybuffer";
+  talk.ws = ws; talk.ready = false;
+  const late = setTimeout(() => ws.readyState < 2 && !talk.ready && ws.close(), 10000);
+  ws.onopen = () => ws.send(JSON.stringify(setupMessage(MODELS[talk.model], talk.level, store.get("name"), talk.handle)));
+  ws.onmessage = e => { if (talk.ws === ws) receive(JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data))); };
+  ws.onclose = e => { clearTimeout(late); if (talk.ws === ws && talk.on) lost(e.code, e.reason || ""); };
+}
+
+function lost(code, reason) {
+  const wasReady = talk.ready; talk.ready = false; talk.ws = null; hush();
+  if (/api key|api_key|unauthenticated|permission|forbidden/i.test(reason)) return stop("Google kalitni qabul qilmadi. \"Kalit\" tugmasini bosib, qaytadan qo'ying. (" + reason.slice(0, 160) + ")");
+  if (wasReady && !/quota|exhausted|429/i.test(reason)) { talk.fails = 0; show("wait", "…", "Aloqa uzildi, qayta ulanyapman…"); return setTimeout(() => talk.on && connect(), 300); }
+  talk.fails++; talk.handle = "";
+  if (/quota|exhausted|429|not found|not supported for/i.test(reason) || talk.level >= 2) {
+    if (++talk.model >= MODELS.length) return stop((/quota|exhausted|429/i.test(reason) ? "Google'ning bepul limiti tugadi. Birozdan keyin yana urinib ko'ring. (" : "Google ulanishni rad etdi. (") + code + " " + reason.slice(0, 160) + ")");
+    talk.level = 0;
+  } else if (code === 1007 || code === 1008 || reason) talk.level++;
+  else if (talk.fails > 3) return stop("Google'ga ulanib bo'lmadi. Internetni tekshiring. (" + code + ")");
+  setTimeout(() => talk.on && connect(), 400);
+}
+
+const send = m => talk.ws?.readyState === 1 && talk.ws.send(JSON.stringify(m));
+function heard({ data }) {
+  if (!talk.on) return;
+  if (!talk.playing.size) $("orb").style.setProperty("--v", Math.min(1, data.level * 8));
+  if (data.level > 0.02 && !talk.playing.size) { talk.lastLoud = performance.now(); talk.waiting = true; }
+  if (talk.ready) send({ realtimeInput: { audio: { data: toBase64(data.pcm), mimeType: "audio/pcm;rate=16000" } } });
+}
+
+function receive(m) {
+  if (m.setupComplete) {
+    talk.ready = true; show("on", "To'xtatish", "Eshityapman, bemalol gapiring");
+    if (!talk.greeted) {
+      talk.greeted = true; const name = store.get("name");
+      send({ realtimeInput: { text: `Suhbat boshlandi. Faqat shuni ayt: "Assalomu alaykum${name ? ", " + name : ""}!"` } });
+    }
+  }
+  if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) talk.handle = m.sessionResumptionUpdate.newHandle;
+  if (m.goAway && talk.handle && !talk.playing.size) talk.ws?.close(); // the talk goes on in a new connection
+  const c = m.serverContent; if (!c) return;
+  if (c.interrupted) hush();
+  if (c.inputTranscription) write("me", c.inputTranscription.text);
+  if (c.outputTranscription) write("sadi", c.outputTranscription.text);
+  for (const p of c.modelTurn?.parts || []) if (p.inlineData?.data && /^audio\//.test(p.inlineData.mimeType || "audio/")) play(fromBase64(p.inlineData.data));
+  if (c.turnComplete || c.interrupted) line = { who: "", el: null };
+}
+
+function play(pcm) {
+  if (!talk.ctx || !pcm.length) return;
+  if (talk.waiting && talk.lastLoud) { const s = (performance.now() - talk.lastLoud) / 1000; talk.said.push(s); $("speed").textContent = `Javob tezligi: ${s.toFixed(1)} soniya`; }
+  talk.waiting = false;
+  const buffer = talk.ctx.createBuffer(1, pcm.length, 24000), x = buffer.getChannelData(0); let e = 0;
+  for (let i = 0; i < pcm.length; i++) { x[i] = pcm[i] / 32768; e += x[i] * x[i]; }
+  const source = talk.ctx.createBufferSource(); source.buffer = buffer; source.connect(talk.gain);
+  talk.playAt = Math.max(talk.playAt, talk.ctx.currentTime + 0.06); source.start(talk.playAt); talk.playAt += buffer.duration;
+  talk.playing.add(source); show("speak", "To'xtatish", "Gapiryapman. Bo'lib gapirsangiz, to'xtayman"); $("orb").style.setProperty("--v", Math.min(1, Math.sqrt(e / pcm.length) * 5));
+  source.onended = () => { talk.playing.delete(source); if (!talk.playing.size && talk.on && talk.ready) show("on", "To'xtatish", "Eshityapman, bemalol gapiring"); };
+}
+function hush() { for (const s of talk.playing) { s.onended = null; try { s.stop(); } catch { /* already over */ } } talk.playing.clear(); talk.playAt = 0; if (talk.on && talk.ready) show("on", "To'xtatish", "Eshityapman, bemalol gapiring"); }
+
+// Another app or the lock screen: the iPhone takes the microphone away. Coming back, the sound is woken; if that fails the button says so.
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || !talk.on) return;
+  keepAwake();
+  const dead = talk.mic?.getAudioTracks().some(t => t.readyState === "ended");
+  try { await talk.ctx?.resume(); } catch { /* checked below */ }
+  if (dead || talk.ctx?.state !== "running") stop("Boshqa ilovaga o'tganingizda iPhone mikrofonni to'xtatdi. Davom etish uchun tugmani bosing");
+});
+
+function page() { const have = KEY.test(store.get("key")); $("setup").hidden = have; $("talk").hidden = !have; }
+$("save").onclick = () => {
+  const text = $("paste").value, keys = text.match(new RegExp(KEY, "g")), noted = text.match(/Ism:\s*([^\n]{1,60})/g);
+  const key = keys ? keys[keys.length - 1] : store.get("key"); // a pasted note may hold older keys above
+  $("bad").hidden = KEY.test(key); if (!KEY.test(key)) return;
+  store.set("key", key); store.set("name", ($("name").value.trim() || (noted ? noted[noted.length - 1].replace(/Ism:\s*/, "") : store.get("name"))).replace(/["\n]/g, "").trim().slice(0, 60));
+  $("paste").value = ""; page();
+};
+$("edit").onclick = () => { if (talk.on) stop(); $("name").value = store.get("name"); $("setup").hidden = false; $("talk").hidden = true; };
+$("orb").onclick = () => talk.on ? stop() : start();
+page();

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob: 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src wss://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b1f2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sadi">
+<title>Sadi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="setup" hidden>
+  <h1>Sadi</h1>
+  <p>Google kalitingizni bir marta qo'ying. U faqat shu telefonda saqlanadi va faqat Google'ga yuboriladi.</p>
+  <label for="paste">Kalit yoki "Sadi sozlamalari" zametkasining hammasi</label>
+  <textarea id="paste" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <label for="name">Sizni nima deb chaqirsin?</label>
+  <input id="name" autocomplete="off" placeholder="Masalan: Alisher aka">
+  <p id="bad" role="alert" hidden>Kalit topilmadi. Google sahifasida kalitning ustiga bosib, Copy key bilan to'liq nusxalang.</p>
+  <button id="save">Saqlash</button>
+</main>
+<main id="talk" hidden>
+  <header><h1>Sadi</h1><button id="edit" class="plain">Kalit</button></header>
+  <button id="orb" aria-label="Suhbatni boshlash"><span id="orbText">Boshlash</span></button>
+  <p id="state" role="status">Tugmani bir marta bosing va gapiring</p>
+  <div id="log" aria-live="off"></div>
+  <footer id="speed"></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
