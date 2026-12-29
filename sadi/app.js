@@ -189,4 +189,8 @@ $("save").onclick = () => {
 };
 $("edit").onclick = () => { if (talk.on) stop(); $("name").value = store.get("name"); $("setup").hidden = false; $("talk").hidden = true; core.run(false); };
 $("orb").onclick = () => talk.on ? stop() : start();
+// opened by the iPhone in another browser: one tap moves it to Chrome (the key is kept per browser)
+if (/iPhone|iPad/.test(navigator.userAgent) && !/CriOS/.test(navigator.userAgent) && !navigator.standalone && location.protocol === "https:") {
+  $("chrome").href = location.href.replace(/^https/, "googlechromes"); $("chrome").hidden = false;
+}
 page();

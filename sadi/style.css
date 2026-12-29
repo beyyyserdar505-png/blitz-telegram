@@ -21,3 +21,4 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #log p{max-height:15dvh;overflow-y:auto;overflow-wrap:anywhere;font-size:19px;line-height:1.4;color:#f0f8fc}
 #log p.me{max-height:3.2em;font-size:15px;color:#7fa3b3}
 #speed{color:#5f8496;font-size:13px;min-height:1.5em}
+#chrome{display:block;max-width:520px;margin:calc(env(safe-area-inset-top) + 12px) auto 0;padding:14px;border-radius:14px;background:#46c8ff;color:#001019;font-weight:600;text-align:center;text-decoration:none}
