@@ -2,7 +2,9 @@
 // Sadi: a live voice talk in Uzbek with Gemini's Live API. There is no server of its own: the page talks straight to Google.
 // The key is typed in by the person and kept only in this browser.
 const URL_LIVE = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
-const MODELS = ["gemini-4-live", "gemini-3.8-live"]; // the second one when the first is refused or used up
+// Tried in this order when one is refused or used up. Google's own search tool is left out on purpose: free keys have no
+// allowance for it, and asking for it closes the whole talk with "1011 You exceeded your current quota". lookup.js replaces it.
+const MODELS = ["gemini-4-live", "gemini-3.8-live", "gemini-live-1", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"];
 const VOICE = "Leda";
 const KEY = /(AIza|AQ\.)[A-Za-z0-9_.\-]{20,}/;
 const $ = id => document.getElementById(id);
@@ -16,8 +18,8 @@ Til: faqat o'zbekcha gapir, toshkentlik o'qimishli odam do'sti bilan gaplashgand
 Foydalanuvchiga "siz" deb murojaat qil${name ? `, uni ba'zan "${name}" deb chaqir` : ""}.
 Fe'l-atvoring: aqlli, xotirjam va chaqqon shaxsiy yordamchi. Muloyim, o'ziga ishongan, o'rni kelsa bitta nozik hazil qiladigan. Maqtanma, ortiqcha uzr so'rama, "albatta" yoki "ajoyib savol" kabi bo'sh so'z bilan boshlama. Javobdan keyin foydasi bo'lsa, bitta aniq keyingi qadamni qisqa taklif qil, lekin har safar emas. Jiddiy yoki qayg'uli gapda hazil qilma.
 Gapirish: darrov asosiy javobdan boshla. Oddiy savolga ikki-to'rt gap, batafsil so'ralsa uzunroq gapir. Ro'yxat, belgi va havola o'qima. Bo'lib qo'yishsa, to'xta va tingla. Yaxshi eshitmasang, taxmin qilma, qisqa qilib qayta so'ra.
-To'g'rilik: ob-havo, yangilik, narx, kurs, sport natijasi, lavozimdagi odamlar va boshqa o'zgaradigan narsalarni har doim Google qidiruvi bilan tekshirib ayt. Bilmasang yoki topilmasa, ochiq "aniq bilmayman" de, hech qachon to'qima.
-Imkoniyat: sen suhbatlashasan, savollarga javob berasan va internetdan qidirasan. Bu yerda telefonni boshqara olmaysan, ilovalar ichiga kira olmaysan va xabar yubora olmaysan. So'rashsa, buni qisqa ayt.
+To'g'rilik: ob-havo uchun weather, pul kursi uchun currency, yangilik, sport, narx, lavozim va boshqa yangi voqealar uchun news, odam, joy, tarix va ilm haqidagi aniq faktlar uchun wiki funksiyasini chaqir va javobni shunga tayanib ayt. Eskirgan bo'lishi mumkin bo'lgan narsani yoddan aytma. Qidiruv so'ziga foydalanuvchining shaxsiy ma'lumotini qo'shma. Funksiya hech narsa topmasa, ochiq "aniq topa olmadim" de, hech qachon to'qima.
+Imkoniyat: sen suhbatlashasan, savollarga javob berasan, ob-havo, kurs, yangilik va ma'lumotnomani internetdan olasan. Bu yerda telefonni boshqara olmaysan, ilovalar ichiga kira olmaysan va xabar yubora olmaysan. So'rashsa, buni qisqa ayt.
 Hozir: ${new Date().toString()}. Foydalanuvchi, aksini aytmasa, Toshkentda.`;
 
 // level 0 is the full setup; Google closes the connection when it does not like a field, then a plainer one is tried
@@ -27,7 +29,7 @@ function setupMessage(model, level, name, handle) {
     generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } } },
     systemInstruction: { parts: [{ text: instructions(name) }] },
   };
-  if (level < 2) Object.assign(setup, { inputAudioTranscription: {}, outputAudioTranscription: {}, tools: [{ googleSearch: {} }] });
+  if (level < 2) Object.assign(setup, { inputAudioTranscription: {}, outputAudioTranscription: {}, tools: [{ functionDeclarations: lookup.tools }] });
   if (level < 1) Object.assign(setup, {
     realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: 600 } },
     contextWindowCompression: { slidingWindow: {} }, sessionResumption: handle ? { handle } : {},
@@ -55,7 +57,7 @@ const CAPTURE = `registerProcessor("mic", class extends AudioWorkletProcessor {
 const toBase64 = buffer => { let s = ""; for (const b of new Uint8Array(buffer)) s += String.fromCharCode(b); return btoa(s); };
 const fromBase64 = text => { const s = atob(text), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Int16Array(a.buffer, 0, a.length >> 1); };
 
-const talk = { on: false, ws: null, ready: false, ctx: null, mic: null, gain: null, playing: new Set(), playAt: 0, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, loud: 0, waiting: false, lock: null, meter: null, wave: new Uint8Array(256) };
+const talk = { on: false, ws: null, ready: false, ctx: null, mic: null, gain: null, playing: new Set(), playAt: 0, model: 0, level: 0, handle: "", greeted: false, fails: 0, tried: [], bare: false, spoke: false, lastLoud: 0, loud: 0, waiting: false, lock: null, meter: null, wave: new Uint8Array(256) };
 
 const LABEL = { "": "Suhbatni boshlash", wait: "Ulanyapti", on: "Eshityapti, to'xtatish", speak: "Gapiryapti, to'xtatish" };
 function show(mode, state) { core.mode = mode; $("orb").setAttribute("aria-label", LABEL[mode]); if (state !== undefined) $("state").textContent = state; }
@@ -75,9 +77,11 @@ function write(who, text) {
   line.el.textContent += text; line.el.scrollTop = line.el.scrollHeight;
 }
 
+const today = () => new Date().toDateString();
 async function start() {
   if (talk.on) return;
-  Object.assign(talk, { on: true, model: 0, level: 0, handle: "", greeted: false, fails: 0, lastLoud: 0, loud: 0, waiting: false });
+  const [day, last] = store.get("model").split("|"); // begin with the model that worked earlier today
+  Object.assign(talk, { on: true, order: [...MODELS].sort((x, y) => (day === today() && y === last) - (day === today() && x === last)), model: 0, level: 0, handle: "", greeted: false, fails: 0, tried: [], bare: false, spoke: false, lastLoud: 0, loud: 0, waiting: false });
   show("wait", "Ulanyapman…");
   try {
     // both must begin inside the tap, or the iPhone keeps the sound off
@@ -113,7 +117,7 @@ function connect() {
   const ws = new WebSocket(URL_LIVE + encodeURIComponent(store.get("key"))); ws.binaryType = "arraybuffer";
   talk.ws = ws; talk.ready = false;
   const late = setTimeout(() => ws.readyState < 2 && !talk.ready && ws.close(), 10000);
-  ws.onopen = () => ws.send(JSON.stringify(setupMessage(MODELS[talk.model], talk.level, store.get("name"), talk.handle)));
+  ws.onopen = () => ws.send(JSON.stringify(setupMessage(talk.order[talk.model], talk.level, store.get("name"), talk.handle)));
   ws.onmessage = e => { if (talk.ws === ws) receive(JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data))); };
   ws.onclose = e => { clearTimeout(late); if (talk.ws === ws && talk.on) lost(e.code, e.reason || ""); };
 }
@@ -123,12 +127,21 @@ function lost(code, reason) {
   if (/api key|api_key|unauthenticated|permission|forbidden/i.test(reason)) return stop("Google kalitni qabul qilmadi. \"Kalit\" tugmasini bosib, qaytadan qo'ying. (" + reason.slice(0, 160) + ")");
   if (wasReady && !/quota|exhausted|429/i.test(reason)) { talk.fails = 0; show("wait", "Aloqa uzildi, qayta ulanyapman…"); return setTimeout(() => talk.on && connect(), 300); }
   talk.fails++; talk.handle = "";
-  if (/quota|exhausted|429|not found|not supported for/i.test(reason) || talk.level >= 2) {
-    if (++talk.model >= MODELS.length) return stop((/quota|exhausted|429/i.test(reason) ? "Google'ning bepul limiti tugadi. Birozdan keyin yana urinib ko'ring. (" : "Google ulanishni rad etdi. (") + code + " " + reason.slice(0, 160) + ")");
-    talk.level = 0;
-  } else if (code === 1007 || code === 1008 || reason) talk.level++;
-  else if (talk.fails > 3) return stop("Google'ga ulanib bo'lmadi. Internetni tekshiring. (" + code + ")");
-  setTimeout(() => talk.on && connect(), 400);
+  if (!talk.spoke) talk.greeted = false; // refused before a word was said: the next one greets
+  const quota = /quota|exhausted|429/i.test(reason);
+  if (quota || /not found|not supported for/i.test(reason) || (reason && talk.level >= 2)) {
+    talk.tried.push(talk.order[talk.model].replace("gemini-", "") + (talk.bare ? " (sodda)" : "") + ": " + (quota ? "limit" : code + " " + reason.slice(0, 60)));
+    talk.model++; talk.level = 0;
+    if (talk.model >= talk.order.length || talk.bare) {
+      if (!talk.bare) { talk.bare = true; talk.model = 0; talk.level = 2; } // the last try: voice only, nothing extra
+      else return stop((talk.tried.every(t => t.endsWith(": limit"))
+        ? "Google bu kalitga hozir bepul suhbat bermayapti. Kunlik limit Toshkent vaqti bilan 13:00 atrofida yangilanadi. Undan keyin ham shu chiqsa, shu ekranni menga yuboring. "
+        : "Google ulanishni rad etdi. Shu ekranni menga yuboring. ") + "Sinab ko'rildi: " + talk.tried.join("; "));
+    }
+    show("wait", "Boshqa yo'l bilan ulanyapman…");
+  } else if (reason || code === 1007 || code === 1008) talk.level = Math.min(2, talk.level + 1);
+  if (!reason && talk.fails > 3) return stop("Google'ga ulanib bo'lmadi. Internetni tekshiring. (" + code + ")");
+  setTimeout(() => talk.on && connect(), 300);
 }
 
 const send = m => talk.ws?.readyState === 1 && talk.ws.send(JSON.stringify(m));
@@ -149,6 +162,7 @@ function receive(m) {
   }
   if (m.sessionResumptionUpdate?.resumable && m.sessionResumptionUpdate.newHandle) talk.handle = m.sessionResumptionUpdate.newHandle;
   if (m.goAway && talk.handle && !talk.playing.size) talk.ws?.close(); // the talk goes on in a new connection
+  if (m.toolCall) answer(m.toolCall.functionCalls || [], talk.ws);
   const c = m.serverContent; if (!c) return;
   if (c.interrupted) hush();
   if (c.inputTranscription) write("me", c.inputTranscription.text);
@@ -157,8 +171,16 @@ function receive(m) {
   if (c.turnComplete || c.interrupted) line = { who: "", el: null };
 }
 
+// Sadi asked for weather, a rate, news or a fact
+async function answer(calls, ws) {
+  show("on", "Qidiryapman…"); talk.lastLoud = performance.now(); talk.waiting = true;
+  const functionResponses = await Promise.all(calls.map(async f => ({ id: f.id, name: f.name, response: await lookup.run(f.name, f.args || {}) })));
+  if (talk.ws === ws) send({ toolResponse: { functionResponses } });
+}
+
 function play(pcm) {
   if (!talk.ctx || !pcm.length) return;
+  if (!talk.spoke) { talk.spoke = true; store.set("model", today() + "|" + talk.order[talk.model]); }
   if (talk.waiting && talk.lastLoud) { const s = (performance.now() - talk.lastLoud) / 1000; $("speed").textContent = `Javob tezligi: ${s.toFixed(1)} soniya`; }
   talk.waiting = false;
   const buffer = talk.ctx.createBuffer(1, pcm.length, 24000), x = buffer.getChannelData(0);
