@@ -1,7 +1,7 @@
 "use strict";
 // What Sadi can do on the phone. A page may open another app through a link the person taps; for everything inside the phone
 // (battery, calendar, alarms, contacts) it asks the companion shortcut, which answers by opening this page again with #r=.
-const COMPANION = "https://www.icloud.com/shortcuts/926fae0192c241208b8519be68e33bbd";
+const COMPANION = "https://www.icloud.com/shortcuts/e4a4c952719b4272bb37b899432b668b";
 const reach = (() => {
   const e = encodeURIComponent, digits = s => String(s || "").replace(/[^\d+]/g, "");
   const SIMPLE = { // plain opening, and a search inside when the app takes one
@@ -14,6 +14,11 @@ const reach = (() => {
     "app store": ["itms-apps://apps.apple.com/", q => "itms-apps://apps.apple.com/search?term=" + q],
   };
   const NATIVE = "Camera, Clock, Calculator, Contacts, FaceTime, Payme, Uzum Bank, Uzum Market, Temu, AliExpress, PUBG, Google Translate, Gemini, Reddit, Music, Safari".split(", ");
+  // the names under which the companion shortcut opens an app
+  const INSIDE = "YouTube Music, YouTube, Instagram, Telegram, WhatsApp, TikTok, Messenger, Facebook, Threads, Snapchat, X, Pinterest, Viber, Discord, Zoom, LinkedIn, Reddit, Spotify, Netflix, CapCut, ChatGPT, Gemini, Claude, Yandex Go, Google Translate, Google Maps, Gmail, Chrome, Payme, Uzum Bank, Uzum Market, Temu, AliExpress, Duolingo, PUBG, App Store, Camera, Photos, Settings, Notes, Calculator, Calendar, Clock, Messages, Mail, Wallet, Voice Memos, Files, Contacts, Health, FaceTime, Weather, Music, Maps, Phone, Shortcuts".split(", ");
+  // open_app said as a command for the shortcut, when that can do the same
+  const inside = ({ action, app, query, to }) => action === "call" && /\d{3}/.test(to || "") ? { command: "call", a: digits(to) }
+    : action === "open" && !query && INSIDE.some(n => n.toLowerCase() === String(app || "").toLowerCase().trim()) ? { command: "open_app", a: INSIDE.find(n => n.toLowerCase() === String(app).toLowerCase().trim()) } : null;
   const T = d => ({ type: "STRING", description: d });
   const tools = [
     { name: "open_app", description: "Opens an app on the user's iPhone, right at the wanted place: a search, a profile, a chat, a route, a call. It opens by itself.",
@@ -23,10 +28,10 @@ const reach = (() => {
         query: T("For open: search words; for instagram, threads and telegram: a username without @. For route: the destination. For website: the full https address."),
         to: T("Phone number with country code (Uzbekistan is +998), telegram @username, or email address. Never invent it. If only a person's name is known use the phone function instead: call or sms."),
         text: T("The message text, ready to send. The user presses Send.") } } },
-    { name: "phone", description: "Reads or changes things inside the user's iPhone through the companion shortcut. The page opens again with the result. a, b, c are the details:\n" +
+    { name: "phone", description: "Reads or changes things inside the user's iPhone through the companion shortcut. a, b, c are the details:\n" +
       "device: battery, model, iOS, sound, brightness, network, all at once. battery. internet: signal and why the internet may be bad. location. steps: steps today.\n" +
       "events: calendar, a = yyyy-MM-dd or empty. event: add, a = title, b = start, c = end, yyyy-MM-dd HH:mm. delete_event: a = exact title, b = day.\nreminders: list. reminder: add, a = title, b = yyyy-MM-dd HH:mm or empty. reminder_done, delete_reminder: a = exact title.\n" +
-      "alarm: a = HH:mm, b = label. alarms: list. alarm_off: a = the line from alarms. timer: a = minutes. timer_control: a = pause, resume, cancel.\n" +
+      "alarm: a = HH:mm, b = label. alarms: list. alarms_off: switch every alarm off. alarm_off: only one, a = its line from alarms. timer: a = minutes. timer_control: a = pause, resume, cancel.\n" +
       "contact: find, a = name. call: a = name or number. sms: a = name or number, b = text. add_contact: a = name, b = number.\nnote: a = title, b = text. find_note: a = words. append_note: a = title, b = text.\n" +
       "setting: a = flashlight, wifi, bluetooth, cellular, airplane, lowpower, dnd, dark, silent, rotation_lock, night_shift, hotspot with b = on or off; or volume, brightness with b = 0 to 100.\n" +
       "music: a = play, pause, next, back. play_song: a = title. current_song. shazam: name the song playing around.\nphoto: a = front or back. photo_text: read the writing, a = camera, choose, screenshot or last. qr_scan. places: nearby, a = what. car_save, car_find. clipboard_get. clipboard_set: a. lock. home.",
@@ -54,7 +59,7 @@ const reach = (() => {
   // #i= what the phone says about itself, #r= the answer to a command, #n= the name under which the shortcut is saved
   function arrival(hash, search = "") {
     const h = new URLSearchParams(hash.replace(/^#/, "")), failed = new URLSearchParams(search).get("errorMessage");
-    return { info: h.get("i") || "", result: h.get("r") || (failed ? "Telefon buyruqni bajara olmadi. iPhone aytgan sabab: " + failed.slice(0, 300) : ""), name: h.get("n") || "" };
+    return { info: h.get("i") || "", result: h.get("r") || (failed ? "Telefon buyruqni bajara olmadi. iPhone aytgan sabab: " + failed.slice(0, 300) : ""), name: h.get("n") || "", token: h.get("b") || "" };
   }
-  return { tools, link, shortcut, arrival };
+  return { tools, link, shortcut, arrival, inside };
 })();
