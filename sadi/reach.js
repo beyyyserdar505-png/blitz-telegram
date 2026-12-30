@@ -1,19 +1,19 @@
 "use strict";
 // What Sadi can do on the phone. A page may open another app through a link the person taps; for everything inside the phone
 // (battery, calendar, alarms, contacts) it asks the companion shortcut, which answers by opening this page again with #r=.
-const COMPANION = "https://www.icloud.com/shortcuts/baf2bc803a754badb53b434e11b298bd";
+const COMPANION = "https://www.icloud.com/shortcuts/926fae0192c241208b8519be68e33bbd";
 const reach = (() => {
   const e = encodeURIComponent, digits = s => String(s || "").replace(/[^\d+]/g, "");
   const SIMPLE = { // plain opening, and a search inside when the app takes one
     youtube: ["youtube://", q => "youtube://www.youtube.com/results?search_query=" + q], instagram: ["instagram://app", q => "instagram://user?username=" + q],
     telegram: ["tg://", q => "tg://resolve?domain=" + q], whatsapp: ["whatsapp://"], tiktok: ["snssdk1233://", q => "snssdk1233://search?keyword=" + q], facebook: ["fb://"], messenger: ["fb-messenger://"],
     spotify: ["spotify://", q => "spotify:search:" + q], "apple music": ["music://", q => "music://music.apple.com/search?term=" + q], "youtube music": ["youtubemusic://", q => "youtubemusic://music.youtube.com/search?q=" + q],
-    x: ["twitter://", q => "twitter://search?query=" + q], threads: ["barcelona://", q => "barcelona://user?username=" + q], snapchat: ["snapchat://"], viber: ["viber://"], discord: ["discord://"], zoom: ["zoomus://"], linkedin: ["linkedin://"], vk: ["vk://"], imo: ["imo://"], pinterest: ["pinterest://"], netflix: ["nflx://"], chatgpt: ["chatgpt://"], claude: ["claude://"], capcut: ["capcut://"], duolingo: ["duolingo://"],
+    x: ["twitter://", q => "twitter://search?query=" + q], threads: ["barcelona://", q => "barcelona://user?username=" + q], snapchat: ["snapchat://"], viber: ["viber://"], discord: ["discord://"], zoom: ["zoomus://"], linkedin: ["linkedin://"], vk: ["vk://"], imo: ["imo://"], pinterest: ["pinterest://"], netflix: ["nflx://"], chatgpt: ["chatgpt://"], claude: ["claude://"], capcut: ["capcut://"], duolingo: ["duolingo://"], click: ["itms-apps://apps.apple.com/app/id768132591"],
     maps: ["maps://", q => "maps://?q=" + q], "google maps": ["comgooglemaps://", q => "comgooglemaps://?q=" + q], "yandex maps": ["yandexmaps://", q => "yandexmaps://maps.yandex.ru/?text=" + q], "yandex go": ["yandextaxi://"],
     gmail: ["googlegmail://"], mail: ["message://"], messages: ["sms:"], phone: ["mobilephone://"], calendar: ["calshow://"], reminders: ["x-apple-reminderkit://"], notes: ["mobilenotes://"], photos: ["photos-redirect://"], files: ["shareddocuments://"], health: ["x-apple-health://"], weather: ["weather://"], wallet: ["shoebox://"], "voice memos": ["voicememos://"], shortcuts: ["shortcuts://"], settings: ["App-prefs://"],
     "app store": ["itms-apps://apps.apple.com/", q => "itms-apps://apps.apple.com/search?term=" + q],
   };
-  const NATIVE = "Camera, Clock, Calculator, Contacts, FaceTime, Payme, Uzum Bank, Uzum Market, Click, Temu, AliExpress, PUBG, Google Translate, Gemini, Reddit, Music, Safari".split(", ");
+  const NATIVE = "Camera, Clock, Calculator, Contacts, FaceTime, Payme, Uzum Bank, Uzum Market, Temu, AliExpress, PUBG, Google Translate, Gemini, Reddit, Music, Safari".split(", ");
   const T = d => ({ type: "STRING", description: d });
   const tools = [
     { name: "open_app", description: "Opens an app on the user's iPhone, right at the wanted place: a search, a profile, a chat, a route, a call. A button appears on the screen and the user taps it once.",
@@ -49,8 +49,12 @@ const reach = (() => {
     const own = NATIVE.find(n => n.toLowerCase() === app); if (own) return { native: own }; // spelled as the shortcut knows it
     return { link: SIMPLE["app store"][1](e(app)), note: "This app is not on the list, so its App Store page opens; there the user presses Open." };
   }
-  const shortcut = (name, command) => "shortcuts://run-shortcut?name=" + e(name) + "&input=text&text=" + e(JSON.stringify({ sadi: "1", amal: String(command.command || ""), a: String(command.a || ""), b: String(command.b || ""), c: String(command.c || "") }));
+  const shortcut = (name, command) => "shortcuts://x-callback-url/run-shortcut?name=" + e(name) + "&input=text&text=" + e(JSON.stringify({ sadi: "1", amal: String(command.command || ""), a: String(command.a || ""), b: String(command.b || ""), c: String(command.c || "") })) +
+    "&x-error=" + e("googlechromes://" + location.host + location.pathname + "?v=" + VERSION); // iOS adds errorMessage to it when the shortcut stops
   // #i= what the phone says about itself, #r= the answer to a command, #n= the name under which the shortcut is saved
-  function arrival(hash) { const h = new URLSearchParams(hash.replace(/^#/, "")); return { info: h.get("i") || "", result: h.get("r") || "", name: h.get("n") || "" }; }
+  function arrival(hash, search = "") {
+    const h = new URLSearchParams(hash.replace(/^#/, "")), failed = new URLSearchParams(search).get("errorMessage");
+    return { info: h.get("i") || "", result: h.get("r") || (failed ? "Telefon buyruqni bajara olmadi. iPhone aytgan sabab: " + failed.slice(0, 300) : ""), name: h.get("n") || "" };
+  }
   return { tools, link, shortcut, arrival };
 })();

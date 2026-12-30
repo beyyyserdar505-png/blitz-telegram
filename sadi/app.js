@@ -1,4 +1,5 @@
 "use strict";
+const VERSION = document.querySelector("meta[name=version]").content;
 // Sadi: a live voice talk in Uzbek with Gemini's Live API. There is no server of its own: the page talks straight to Google.
 // The key is typed in by the person and kept only in this browser.
 const URL_LIVE = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
@@ -268,10 +269,10 @@ $("orb").onclick = () => talk.on ? stop() : begin();
 if (/iPhone|iPad/.test(navigator.userAgent) && !/CriOS/.test(navigator.userAgent) && !navigator.standalone && location.protocol === "https:") {
   $("chrome").href = location.href.replace(/^https/, "googlechromes"); $("chrome").hidden = false;
 }
-const came = reach.arrival(location.hash);
+const came = reach.arrival(location.hash, location.search);
 if (came.name) store.set("shortcut", came.name.slice(0, 100));
 if (came.info) { store.set("info", came.info.slice(0, 1500)); store.set("infoAt", new Date().toLocaleString("sv").slice(0, 16)); }
-if (came.name || came.info || came.result) { history.replaceState(null, "", location.pathname + location.search); others?.postMessage("new"); } // what the phone said does not stay in the address
+if (came.name || came.info || came.result) { history.replaceState(null, "", location.pathname + "?v=" + VERSION); others?.postMessage("new"); } // what the phone said does not stay in the address
 page();
 if (came.result) { waitingNews = came.result.slice(0, 6000); goOn = true; }
 if ((came.result || came.info) && KEY.test(store.get("key"))) begin(); // opened by the shortcut: no tap when the phone allows it
