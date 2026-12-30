@@ -16,7 +16,7 @@ const reach = (() => {
   const NATIVE = "Camera, Clock, Calculator, Contacts, FaceTime, Payme, Uzum Bank, Uzum Market, Temu, AliExpress, PUBG, Google Translate, Gemini, Reddit, Music, Safari".split(", ");
   const T = d => ({ type: "STRING", description: d });
   const tools = [
-    { name: "open_app", description: "Opens an app on the user's iPhone, right at the wanted place: a search, a profile, a chat, a route, a call. A button appears on the screen and the user taps it once.",
+    { name: "open_app", description: "Opens an app on the user's iPhone, right at the wanted place: a search, a profile, a chat, a route, a call. It opens by itself.",
       parameters: { type: "OBJECT", required: ["action"], properties: {
         action: { type: "STRING", enum: ["open", "call", "sms", "whatsapp", "telegram", "email", "facetime", "route", "website"], description: "open = open the app, with a search if query is given. The others start that very thing." },
         app: T("For open: app name in English, lower case. Known: " + Object.keys(SIMPLE).join(", ") + ", " + NATIVE.join(", ").toLowerCase() + "."),
