@@ -4,7 +4,7 @@
 const VERSION = document.querySelector("meta[name=version]").content;
 $("version").textContent = VERSION + "-versiya";
 async function update() {
-  if (talk.on || !$("setup").hidden) return; // never in the middle of a talk or while a key is being pasted
+  if (talk.on || waitingNews || !$("setup").hidden) return; // never in the middle of a talk or while a key is being pasted
   try {
     const { version } = await (await fetch("version.json?t=" + Date.now(), { cache: "no-store" })).json();
     if (!/^\d+$/.test(version) || +version <= +VERSION || new URLSearchParams(location.search).get("v") === version || talk.on) return;

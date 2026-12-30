@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob: 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://api.open-meteo.com https://open.er-api.com https://api.rss2json.com https://uz.wikipedia.org https://ru.wikipedia.org https://en.wikipedia.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob: 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com https://api.open-meteo.com https://open.er-api.com https://api.rss2json.com https://uz.wikipedia.org https://ru.wikipedia.org https://en.wikipedia.org https://r.jina.ai https://api.tavily.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#03070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sadi">
-<meta name="version" content="5">
+<meta name="version" content="6">
 <title>Sadi</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a id="chrome" hidden>Chrome'da ochish</a>
@@ -34,11 +34,13 @@
   <button id="orb" aria-label="Suhbatni boshlash"><canvas id="core" aria-hidden="true"></canvas></button>
   <p id="state" role="status">Boshlash uchun yadroga tegining</p>
   <div id="log" aria-live="off"></div>
-  <footer><span id="speed"></span><span id="version"></span></footer>
+  <a id="go" class="act" hidden></a>
+  <footer><span id="speed"></span><a id="link" hidden>Telefonni ulash</a><span id="version"></span></footer>
 </main>
-<script src="core.js?v=5"></script>
-<script src="lookup.js?v=5"></script>
-<script src="app.js?v=5"></script>
-<script src="update.js?v=5"></script>
+<script src="core.js?v=6"></script>
+<script src="lookup.js?v=6"></script>
+<script src="reach.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="update.js?v=6"></script>
 </body>
 </html>

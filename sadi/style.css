@@ -22,3 +22,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #log p.me{max-height:3.2em;font-size:15px;color:#7fa3b3}
 footer{display:flex;justify-content:space-between;gap:12px;color:#5f8496;font-size:13px;min-height:1.5em}
 #chrome{display:block;max-width:520px;margin:calc(env(safe-area-inset-top) + 12px) auto 0;padding:14px;border-radius:14px;background:#46c8ff;color:#001019;font-weight:600;text-align:center;text-decoration:none}
+.act{width:100%;padding:20px;border-radius:18px;background:#46c8ff;color:#001019;font-weight:700;font-size:21px;text-align:center;text-decoration:none}
+#link{color:#9fd8f2;font-size:15px;padding:6px 10px;margin:-6px 0;text-underline-offset:3px}
+#link.needed{background:#46c8ff;color:#001019;border-radius:10px;font-weight:700;text-decoration:none}
